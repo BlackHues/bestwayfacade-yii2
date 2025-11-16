@@ -41,6 +41,9 @@ Desktop.ini
 .env.local
 .env.*.local
 
+# Database config (local credentials - do not commit)
+config/db.php
+
 # Composer
 composer.phar
 

@@ -37,6 +37,16 @@ body {
     justify-content: space-between;
     padding: 18px 40px;
     width: 100%;
+    transition: padding 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Adjust padding for large logo on homepage */
+.homepage-navbar .container {
+    padding: 30px 40px;
+}
+
+.homepage-navbar.scrolled .container {
+    padding: 18px 40px;
 }
 
 /* LOGO */
@@ -54,13 +64,56 @@ body {
 .navbar-logo a {
     display: block;
     text-decoration: none;
+    outline: none !important;
+    border: none;
+    box-shadow: none !important;
+}
+
+.navbar-logo a:focus,
+.navbar-logo a:focus-visible,
+.navbar-logo a:active {
+    outline: none !important;
+    border: none;
+    box-shadow: none !important;
 }
 
 .navbar-logo img {
     height: 75px;
     width: auto;
-    transition: all 0.3s ease;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     object-fit: contain;
+}
+
+/* Large Logo on Homepage - Initial State */
+.homepage-navbar .navbar-logo img {
+    height: 180px;
+    width: auto;
+}
+
+/* Normal Logo on Scroll (Homepage) */
+.homepage-navbar.scrolled .navbar-logo img {
+    height: 75px;
+}
+
+/* Responsive: Large Logo on Homepage */
+@media (max-width: 992px) {
+    .homepage-navbar .navbar-logo img {
+        height: 120px;
+    }
+    
+    .homepage-navbar.scrolled .navbar-logo img {
+        height: 60px;
+    }
+}
+
+@media (max-width: 768px) {
+    .homepage-navbar .navbar-logo img {
+        height: 100px;
+    }
+    
+    .homepage-navbar.scrolled .navbar-logo img {
+        height: 50px;
+    }
 }
 
 /* MENU */
@@ -85,6 +138,17 @@ body {
     font-family: 'Josefin Sans', sans-serif;
     border-radius: 6px;
     display: inline-block;
+    outline: none !important;
+    border: none;
+    box-shadow: none !important;
+}
+
+.navbar-menu a:focus,
+.navbar-menu a:focus-visible,
+.navbar-menu a:active {
+    outline: none !important;
+    border: none;
+    box-shadow: none !important;
 }
 
 /* Active Menu Item - Simple Bottom Border */
@@ -266,6 +330,17 @@ body {
     border-radius: 10px;
     position: relative;
     overflow: hidden;
+    outline: none !important;
+    border: none;
+    box-shadow: none !important;
+}
+
+.mobile-menu ul li a:focus,
+.mobile-menu ul li a:focus-visible,
+.mobile-menu ul li a:active {
+    outline: none !important;
+    border: none;
+    box-shadow: none !important;
 }
 
 .mobile-menu ul li a::before {

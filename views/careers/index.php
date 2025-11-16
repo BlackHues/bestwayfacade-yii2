@@ -308,7 +308,7 @@ CSS
                         </div>
                     <?php endif; ?>
                     
-                    <a href="mailto:<?= Html::encode($email) ?>?subject=Application for <?= Html::encode($career->title) ?>" class="apply-button">
+                    <a href="mailto:<?= Html::encode($email) ?>?subject=Application for <?= urlencode($career->title) ?>&body=Dear Hiring Manager,%0D%0A%0D%0AI am interested in applying for the position of <?= urlencode($career->title) ?> at Bestway Facade Co. L.L.C.%0D%0A%0D%0APlease find my resume attached.%0D%0A%0D%0AThank you for your consideration.%0D%0A%0D%0ABest regards," class="apply-button">
                         <span><i class="fas fa-paper-plane"></i> Apply Now</span>
                     </a>
                 </div>

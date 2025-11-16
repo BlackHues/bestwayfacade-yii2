@@ -116,6 +116,7 @@
     // Navbar scroll effect
     if (navbar) {
         let lastScroll = 0;
+        const isHomepage = navbar.classList.contains('homepage-navbar');
         
         window.addEventListener('scroll', function() {
             const currentScroll = window.pageYOffset;
@@ -126,8 +127,27 @@
                 navbar.classList.remove('scrolled');
             }
             
+            // Special logo shrink effect for homepage
+            if (isHomepage) {
+                const logo = document.getElementById('navbarLogo');
+                if (logo) {
+                    // Smooth transition based on scroll position
+                    const scrollPercent = Math.min(currentScroll / 200, 1); // Shrink over first 200px
+                    if (currentScroll > 0) {
+                        navbar.classList.add('scrolled');
+                    } else {
+                        navbar.classList.remove('scrolled');
+                    }
+                }
+            }
+            
             lastScroll = currentScroll;
         });
+        
+        // Set initial state for homepage
+        if (isHomepage && window.pageYOffset === 0) {
+            navbar.classList.remove('scrolled');
+        }
     }
 
     // Update active menu on navigation

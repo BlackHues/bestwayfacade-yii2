@@ -77,7 +77,10 @@ $this->registerJs(
     'structured-data'
 );
 
-$this->registerJsFile('https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js', ['depends' => [yii\web\JqueryAsset::class]]);
+// Owl Carousel CSS and JS
+$this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css');
+$this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css');
+$this->registerJsFile('https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js', ['depends' => [yii\web\JqueryAsset::class]]);
 $this->registerJsFile('https://unpkg.com/aos@2.3.4/dist/aos.js', ['depends' => [yii\web\JqueryAsset::class]]);
 $this->registerCssFile('https://unpkg.com/aos@2.3.4/dist/aos.css');
 $this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css');
@@ -85,15 +88,42 @@ $this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1
 $this->registerJs(<<<JS
 AOS.init();
 
-const swiper = new Swiper(".mySwiper", {
-  loop: true,
-  autoplay: {
-    delay: 4000,
-    disableOnInteraction: false,
-  },
-  effect: 'fade',
-  fadeEffect: { crossFade: true },
-  speed: 1500
+jQuery(document).ready(function($) {
+    var carousel = $('.hero-carousel');
+    
+    // Preload all images to prevent white gaps
+    carousel.find('img').each(function() {
+        var img = new Image();
+        img.src = $(this).attr('src');
+    });
+    
+    carousel.owlCarousel({
+        loop: true,
+        rewind: false,
+        autoplay: true,
+        autoplayTimeout: 4000,
+        autoplaySpeed: 500,
+        autoplayHoverPause: true,
+        items: 1,
+        nav: false,
+        dots: true,
+        animateOut: 'fadeOut',
+        animateIn: 'fadeIn',
+        smartSpeed: 500,
+        margin: 0,
+        lazyLoad: false,
+        fluidSpeed: false,
+        startPosition: 0
+    });
+    
+    // Ensure seamless loop - restart from beginning when reaching end
+    carousel.on('changed.owl.carousel', function(event) {
+        if (event.item.index === event.item.count - 1) {
+            setTimeout(function() {
+                carousel.trigger('to.owl.carousel', [0, 500]);
+            }, 4000);
+        }
+    });
 });
 JS
 );
@@ -107,7 +137,7 @@ $this->registerCss(<<<CSS
 
 .services-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: 40px;
     margin-top: 60px;
 }
@@ -255,9 +285,17 @@ $this->registerCss(<<<CSS
     box-shadow: 0 8px 25px rgba(0,0,0,0.3);
 }
 
+@media (max-width: 992px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+}
+
 @media (max-width: 768px) {
     .services-grid {
         grid-template-columns: 1fr;
+        gap: 25px;
     }
     
     .stats-grid {
@@ -276,31 +314,45 @@ CSS
 
 <!-- HERO SLIDER -->
 <section class="hero">
-    <div class="swiper mySwiper">
-        <div class="swiper-wrapper">
-            <div class="swiper-slide">
-                <?= Html::img($root . '/assets/slide/homepage-slide-01.webp', ['alt' => 'Bestway Facade - Aluminium and Glazing Solutions']) ?>
-                <div class="overlay-text">
-                    <h2 class="animate__animated animate__fadeInDown">Build with Precision</h2>
-                    <p class="animate__animated animate__fadeInUp animate__delay-1s">Advanced aluminium and glazing solutions engineered for the UAE skyline.</p>
-                    <a href="<?= Url::to(['/our-products/index']) ?>" class="custom-button animate__animated animate__fadeInUp animate__delay-2s">Explore Products</a>
-                </div>
+    <div class="hero-carousel owl-carousel">
+        <div class="carousel-item">
+            <?= Html::img($root . '/assets/slide/homepage-slide-01.webp', ['alt' => 'Bestway Facade - Aluminium and Glazing Solutions']) ?>
+            <div class="overlay-text">
+                <h2 class="animate__animated animate__fadeInDown">Build with Precision</h2>
+                <p class="animate__animated animate__fadeInUp animate__delay-1s">Advanced aluminium and glazing solutions engineered for the UAE skyline.</p>
+                <a href="<?= Url::to(['/our-products/index']) ?>" class="custom-button animate__animated animate__fadeInUp animate__delay-2s">Explore Products</a>
             </div>
-            <div class="swiper-slide">
-                <?= Html::img($root . '/assets/slide/homepage-slide-02.webp', ['alt' => 'Bestway Facade - Glass Facades']) ?>
-                <div class="overlay-text">
-                    <h2 class="animate__animated animate__fadeInDown">Glass Facades That Inspire</h2>
-                    <p class="animate__animated animate__fadeInUp animate__delay-1s">Where architecture meets innovation with modern design excellence.</p>
-                    <a href="<?= Url::to(['/projects/index']) ?>" class="custom-button animate__animated animate__fadeInUp animate__delay-2s">Our Projects</a>
-                </div>
+        </div>
+        <div class="carousel-item">
+            <?= Html::img($root . '/assets/slide/homepage-slide-02.webp', ['alt' => 'Bestway Facade - Glass Facades']) ?>
+            <div class="overlay-text">
+                <h2 class="animate__animated animate__fadeInDown">Glass Facades That Inspire</h2>
+                <p class="animate__animated animate__fadeInUp animate__delay-1s">Where architecture meets innovation with modern design excellence.</p>
+                <a href="<?= Url::to(['/projects/index']) ?>" class="custom-button animate__animated animate__fadeInUp animate__delay-2s">Our Projects</a>
             </div>
-            <div class="swiper-slide">
-                <?= Html::img($root . '/assets/slide/homepage-slide-03.webp', ['alt' => 'Bestway Facade - Architectural Solutions']) ?>
-                <div class="overlay-text">
-                    <h2 class="animate__animated animate__fadeInDown">Beyond Aesthetics</h2>
-                    <p class="animate__animated animate__fadeInUp animate__delay-1s">Combining strength, sustainability, and sophistication in every structure.</p>
-                    <a href="<?= Url::to(['/our-division/index']) ?>" class="custom-button animate__animated animate__fadeInUp animate__delay-2s">Our Divisions</a>
-                </div>
+        </div>
+        <div class="carousel-item">
+            <?= Html::img($root . '/assets/slide/homepage-slide-03.webp', ['alt' => 'Bestway Facade - Architectural Solutions']) ?>
+            <div class="overlay-text">
+                <h2 class="animate__animated animate__fadeInDown">Beyond Aesthetics</h2>
+                <p class="animate__animated animate__fadeInUp animate__delay-1s">Combining strength, sustainability, and sophistication in every structure.</p>
+                <a href="<?= Url::to(['/our-division/index']) ?>" class="custom-button animate__animated animate__fadeInUp animate__delay-2s">Our Divisions</a>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <?= Html::img($root . '/assets/slide/homepage-slide-04.webp', ['alt' => 'Bestway Facade - Premium Cladding Solutions']) ?>
+            <div class="overlay-text">
+                <h2 class="animate__animated animate__fadeInDown">Premium Cladding Excellence</h2>
+                <p class="animate__animated animate__fadeInUp animate__delay-1s">Transform your building's exterior with our advanced cladding and facade systems.</p>
+                <a href="<?= Url::to(['/our-products/index']) ?>" class="custom-button animate__animated animate__fadeInUp animate__delay-2s">View Solutions</a>
+            </div>
+        </div>
+        <div class="carousel-item">
+            <?= Html::img($root . '/assets/slide/homepage-slide-05.webp', ['alt' => 'Bestway Facade - Innovative Design']) ?>
+            <div class="overlay-text">
+                <h2 class="animate__animated animate__fadeInDown">Innovation Meets Excellence</h2>
+                <p class="animate__animated animate__fadeInUp animate__delay-1s">Delivering cutting-edge facade solutions that redefine modern architecture.</p>
+                <a href="<?= Url::to(['/contactus/index']) ?>" class="custom-button animate__animated animate__fadeInUp animate__delay-2s">Get In Touch</a>
             </div>
         </div>
     </div>
@@ -310,7 +362,7 @@ CSS
 <section class="about-section animate__animated animate__fadeInUp">
     <div class="about-content">
         <div class="about-header">
-            <span class="about-badge animate__animated animate__fadeInDown">Who We Are</span>
+            <span class="about-badge animate__animated animate__fadeInDown" style="color: #fff !important;">Who We Are</span>
             <h1 class="animate__animated animate__fadeInUp">About Us</h1>
         </div>
         <p>
@@ -388,20 +440,20 @@ CSS
     <div class="container">
         <div class="stats-grid">
             <div class="stat-item animate__animated animate__fadeInUp" style="animation-delay: 0.1s;">
-                <h2>2001</h2>
+                <h2>2024</h2>
                 <p>Established</p>
             </div>
             <div class="stat-item animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
-                <h2>500+</h2>
+                <h2>2</h2>
                 <p>Projects Completed</p>
             </div>
             <div class="stat-item animate__animated animate__fadeInUp" style="animation-delay: 0.3s;">
-                <h2>100+</h2>
+                <h2>50+</h2>
                 <p>Expert Team</p>
             </div>
             <div class="stat-item animate__animated animate__fadeInUp" style="animation-delay: 0.4s;">
-                <h2>UAE</h2>
-                <p>Market Leader</p>
+                <h2>2+</h2>
+                <p>Years of Excellence</p>
             </div>
         </div>
     </div>

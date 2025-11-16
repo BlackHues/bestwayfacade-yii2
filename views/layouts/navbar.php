@@ -4,12 +4,13 @@ use yii\helpers\Url;
 use yii\helpers\Html;
 
 $root = Yii::$app->request->baseUrl;
+$isHomepage = Yii::$app->request->pathInfo === '' || Yii::$app->request->pathInfo === 'site/index';
 ?>
-<nav class="navbar">
+<nav class="navbar <?= $isHomepage ? 'homepage-navbar' : '' ?>">
     <div class="container">
         <div class="navbar-logo">
             <a href="<?= Url::to(['/site/index']) ?>">
-                <?= Html::img($root . '/assets/logo/bestway-facade-co-logo.png', ['alt' => 'Bestway Facade Co. LLC']) ?>
+                <?= Html::img($root . '/assets/logo/bestway-facade-co-logo.png', ['alt' => 'Bestway Facade Co. LLC', 'id' => 'navbarLogo']) ?>
             </a>
         </div>
 
