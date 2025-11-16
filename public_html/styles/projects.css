@@ -1,0 +1,273 @@
+:root {
+    --primary-color: #2A6C96;
+    --primary-light: #E0F0FA;
+    --text-color: #1f1f1f;
+}
+
+.hero-intro-section {
+    min-height: 50vh;
+    background-image: linear-gradient(to bottom right, rgba(42, 108, 150, 0.7), rgba(0, 0, 0, 0.6)), 
+        url('../assets/background-images/top-aluminium-louvers.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: white;
+    position: relative;
+    margin-top: 110px;
+    z-index: 1;
+}
+
+.hero-intro-section h1 {
+    font-family: 'Josefin Sans', sans-serif;
+    letter-spacing: 1px;
+    color: #fff;
+}
+
+.hero-intro-section p {
+    font-size: 1.1rem;
+    font-family: 'Inria Sans', sans-serif;
+    max-width: 700px;
+    margin: 0 auto;
+    color: #fff;
+}
+
+.hero-intro-section strong {
+    color: #fff;
+}
+
+.our-projects {
+    padding: 80px 0;
+    background: #f8f9fa;
+}
+
+.project-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    margin-bottom: 40px;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.main-image {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    height: 400px;
+}
+
+.main-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.project-card:hover .main-image img {
+    transform: scale(1.05);
+}
+
+.project-title-main {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    padding: 30px 20px 20px;
+    color: white;
+}
+
+.project-title-main h4 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(42, 108, 150, 0.9);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.main-image:hover .overlay {
+    opacity: 1;
+}
+
+.project-info {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+}
+
+.project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.project-location,
+.project-type {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: #f0f4f8;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    color: #2A6C96;
+    font-weight: 500;
+}
+
+.project-location i {
+    color: #2A6C96;
+}
+
+.project-subtitle {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 20px;
+}
+
+.project-description {
+    color: #555;
+    line-height: 1.8;
+    font-size: 1.05rem;
+    margin-bottom: 30px;
+}
+
+.btn-view-details {
+    background: transparent !important;
+    border: 2px solid #2A6C96 !important;
+    color: #2A6C96 !important;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: fit-content;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-view-details::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #2A6C96, #4a9bd8);
+    transition: left 0.3s ease;
+    z-index: -1;
+}
+
+.btn-view-details:hover {
+    color: white !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(42, 108, 150, 0.3);
+}
+
+.btn-view-details:hover::before {
+    left: 0;
+}
+
+.project-details {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease;
+}
+
+.project-details.active {
+    max-height: 2000px;
+}
+
+.gallery-header {
+    text-align: center;
+    padding: 30px 20px;
+    background: #f8f9fa;
+    border-top: 1px solid #e9ecef;
+}
+
+.gallery-header h5 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #2A6C96;
+    margin-bottom: 10px;
+}
+
+.gallery-subtitle {
+    color: #666;
+    font-size: 1rem;
+    margin: 0;
+}
+
+.project-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    padding: 30px;
+}
+
+.gallery-item {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: scale(1.03);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .hero-intro-section h1 {
+        font-size: 2rem;
+    }
+    
+    .hero-intro-section p {
+        font-size: 1rem;
+    }
+    
+    .project-info {
+        padding: 25px;
+    }
+    
+    .project-subtitle {
+        font-size: 1.5rem;
+    }
+    
+    .main-image {
+        height: 300px;
+    }
+    
+    .project-gallery {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+}

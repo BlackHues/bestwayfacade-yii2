@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Sitemap: https://bestwayfc.com/sitemap.xml
+\RewriteEngine On
+RewriteCond %{HTTP_HOST} ^bestwayfc\.com [NC]
+RewriteRule ^(.*)$ https://www.bestwayfc.com/$1 [L,R=301]

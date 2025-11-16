@@ -1,0 +1,46 @@
+# Yii2 gitignore file
+
+# Operating System Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# IDE
+.idea/
+*.swp
+*.swo
+*~
+.project
+.buildpath
+.settings/
+*.sublime-project
+*.sublime-workspace
+.vscode/
+
+# Yii
+/vendor/
+/composer.lock
+/runtime/*
+!/runtime/.gitkeep
+/web/assets/*
+!/web/assets/.gitkeep
+/web/index-test.php
+
+# Cache and logs
+/cache/*
+!/cache/.gitkeep
+*.log
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Composer
+composer.phar
+

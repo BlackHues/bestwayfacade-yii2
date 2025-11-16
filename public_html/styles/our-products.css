@@ -1,0 +1,135 @@
+
+.product-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+}
+
+.product-card:hover .card-img-top {
+    transform: scale(1.05);
+}
+
+.main-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 2.5rem;
+    color: #333;
+    position: relative;
+    display: inline-block;
+    margin-top: 50px;
+}
+
+.main-title::after {
+    content: '';
+    position: absolute;
+    width: 60%;
+    height: 4px;
+    background-color: #007bff;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -10px;
+    border-radius: 2px;
+}
+
+/* Card Grid Styling */
+.category-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: all 0.3s ease;
+}
+
+.category-card {
+    border: none;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: #fff;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.category-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+}
+
+.card-img-top {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.category-card:hover .card-img-top {
+    transform: scale(1.04);
+}
+
+.card-body {
+    padding: 1.2rem;
+    flex-grow: 1;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #222;
+    transition: color 0.3s ease;
+}
+
+.category-link:hover .card-title {
+    color: #007bff;
+}
+.section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1e1e1e;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: #007bff;
+    margin: 0.5rem auto 1.5rem;
+    border-radius: 2px;
+}
+
+.cta-section {
+    background: linear-gradient(to right, #0f172a, #1e293b);
+}
+
+/* Responsive Layout */
+@media (max-width: 992px) {
+    .card-img-top {
+        height: 200px;
+    }
+}
+
+@media (max-width: 768px) {
+    .card-img-top {
+        height: 180px;
+    }
+
+    .main-title {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .card-img-top {
+        height: 160px;
+    }
+
+    .card-body {
+        padding: 1rem;
+    }
+}
+/* Add to your our-products.css *//* Add this to your our-products.css */

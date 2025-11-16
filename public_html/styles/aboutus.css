@@ -1,0 +1,518 @@
+/* About Us Page - Modern Advanced Design */
+
+:root {
+    --primary-color: #2A6C96;
+    --primary-dark: #244d6e;
+    --primary-light: #4a9bd8;
+    --accent-color: #4a9bd8;
+    --text-dark: #333;
+    --text-light: #666;
+    --bg-light: #f8f9fa;
+}
+
+/* UAE Support Section */
+.uae-support-section {
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+}
+
+.uae-support-text {
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.uae-support-text p {
+    font-size: 1.2rem;
+    line-height: 1.9;
+    color: var(--text-dark);
+    font-weight: 400;
+}
+
+.uae-support-text strong {
+    color: var(--primary-color);
+    font-weight: 700;
+    font-size: 1.3rem;
+}
+
+/* Image Gallery Section - Simple Column Display */
+.image-gallery-section {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.gallery-image-simple {
+    width: 100%;
+    /* height: 500px; */
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.gallery-image-simple:hover {
+    transform: scale(1.05);
+}
+
+/* Philosophy Section */
+.about-philosophy-section {
+    padding: 100px 20px;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    position: relative;
+}
+
+.about-philosophy-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 5px;
+    background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+    border-radius: 5px;
+}
+
+.philosophy-content {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.section-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+    color: white;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.section-title {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 30px;
+    font-family: 'Josefin Sans', sans-serif;
+}
+
+.section-text {
+    font-size: 1.2rem;
+    line-height: 1.9;
+    color: var(--text-dark);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Mission, Vision, Values Section - Modern Cards */
+.mvp-section {
+    padding: 100px 20px;
+    background: linear-gradient(135deg, #2A6C96 0%, #244d6e 50%, #4a9bd8 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.mvp-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 500px;
+    height: 500px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+}
+
+.mvp-section::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 400px;
+    height: 400px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+}
+
+.mvp-card {
+    background: white;
+    border-radius: 20px;
+    padding: 50px 35px;
+    text-align: center;
+    position: relative;
+    height: 100%;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    z-index: 1;
+}
+
+.mvp-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+
+.card-icon-wrapper {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 30px;
+}
+
+.card-icon {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: white;
+    position: relative;
+    z-index: 2;
+    transition: all 0.4s ease;
+}
+
+.mission-icon {
+    background: linear-gradient(135deg, #2A6C96, #4a9bd8);
+}
+
+.vision-icon {
+    background: linear-gradient(135deg, #ff6b6b, #ff8787);
+}
+
+.values-icon {
+    background: linear-gradient(135deg, #feca57, #ffd93d);
+}
+
+.icon-ring {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    width: 120px;
+    height: 120px;
+    border: 3px solid var(--primary-color);
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: ringPulse 2s infinite;
+}
+
+@keyframes ringPulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.3;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.1;
+    }
+}
+
+.mvp-card:hover .card-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.card-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 25px;
+    font-family: 'Josefin Sans', sans-serif;
+}
+
+.card-description {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--text-light);
+    margin-bottom: 0;
+}
+
+.values-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: left;
+}
+
+.values-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 15px;
+    font-size: 1.05rem;
+    color: var(--text-dark);
+    transition: transform 0.3s ease;
+}
+
+.values-list li:hover {
+    transform: translateX(5px);
+}
+
+.values-list li i {
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    margin-top: 3px;
+    flex-shrink: 0;
+}
+
+.values-list li span {
+    flex: 1;
+    line-height: 1.6;
+}
+
+.card-decoration {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, var(--primary-color), var(--primary-light));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.5s ease;
+}
+
+.mvp-card:hover .card-decoration {
+    transform: scaleX(1);
+}
+
+/* Partners Section - Infinite Slider */
+.partners-section {
+    padding: 80px 20px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    overflow: hidden;
+}
+
+.partners-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.partners-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    font-family: 'Josefin Sans', sans-serif;
+}
+
+.partners-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-light);
+}
+
+.partners-slider-wrapper {
+    position: relative;
+    overflow: hidden;
+    margin-top: 40px;
+}
+
+.partners-slider-track {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    width: max-content;
+    animation: slideInfinite 40s linear infinite;
+    will-change: transform;
+}
+
+.partners-slider-track:hover {
+    animation-play-state: paused;
+}
+
+.partner-item {
+    flex-shrink: 0;
+    width: 200px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: all 0.4s ease;
+}
+
+.partner-item:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(42, 108, 150, 0.2);
+}
+
+.partner-logo-wrapper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: grayscale(100%) opacity(0.7);
+    transition: filter 0.4s ease;
+}
+
+.partner-item:hover .partner-logo-wrapper {
+    filter: grayscale(0%) opacity(1);
+}
+
+.partner-logo {
+    max-width: 100%;
+    max-height: 80px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    transition: transform 0.4s ease;
+}
+
+.partner-item:hover .partner-logo {
+    transform: scale(1.1);
+}
+
+@keyframes slideInfinite {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-33.333%);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .image-gallery-content {
+        gap: 30px;
+        padding: 30px;
+    }
+    
+    .section-title {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 992px) {
+    .gallery-image-simple {
+        height: 450px;
+    }
+    
+    .mvp-card {
+        padding: 40px 30px;
+    }
+    
+    .card-icon {
+        width: 80px;
+        height: 80px;
+        font-size: 2rem;
+    }
+    
+    .icon-ring {
+        width: 100px;
+        height: 100px;
+        top: -10px;
+        left: -10px;
+    }
+    
+    .partner-item {
+        width: 180px;
+        height: 100px;
+    }
+}
+
+@media (max-width: 768px) {
+    .uae-support-section {
+        padding: 60px 20px;
+    }
+    
+    .uae-support-text p {
+        font-size: 1.1rem;
+    }
+    
+    .gallery-image-simple {
+        height: 400px;
+    }
+    
+    .about-philosophy-section {
+        padding: 80px 20px;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .section-text {
+        font-size: 1.1rem;
+    }
+    
+    .mvp-section {
+        padding: 80px 20px;
+    }
+    
+    .mvp-card {
+        padding: 35px 25px;
+        margin-bottom: 30px;
+    }
+    
+    .card-title {
+        font-size: 1.5rem;
+    }
+    
+    .card-description,
+    .values-list li {
+        font-size: 1rem;
+    }
+    
+    .partners-section {
+        padding: 60px 20px;
+    }
+    
+    .partners-title {
+        font-size: 2rem;
+    }
+    
+    .partner-item {
+        width: 150px;
+        height: 90px;
+    }
+    
+    .partners-slider-track {
+        gap: 40px;
+    }
+}
+
+@media (max-width: 576px) {
+    .gallery-image-simple {
+        height: 350px;
+    }
+    
+    .section-title {
+        font-size: 1.75rem;
+    }
+    
+    .mvp-card {
+        padding: 30px 20px;
+    }
+    
+    .card-icon {
+        width: 70px;
+        height: 70px;
+        font-size: 1.8rem;
+    }
+    
+    .icon-ring {
+        width: 90px;
+        height: 90px;
+    }
+    
+    .partner-item {
+        width: 130px;
+        height: 80px;
+        padding: 15px;
+    }
+    
+    .partner-logo {
+        max-height: 60px;
+    }
+}

@@ -1,0 +1,217 @@
+.contact-cta {
+    text-align: center;
+    background: #2A6C96;
+    color: white;
+    padding: 50px 20px;
+    border-radius: 12px;
+    margin: 50px auto;
+    max-width: 1200px;
+    box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease-in-out;
+}
+
+.contact-cta:hover {
+    box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.cta-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.cta-description {
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+    line-height: 1.6;
+    color: #f4f7fc;
+}
+
+.cta-button {
+    display: inline-block;
+    background: white;
+    color: #2A6C96;
+    font-size: 1.2rem;
+    font-weight: 700;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.3s ease-in-out;
+}
+
+.cta-button:hover {
+    background: #1E5476;
+    color: white;
+    transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+    .contact-cta {
+        padding: 40px 15px;
+    }
+
+    .cta-title {
+        font-size: 1.8rem;
+    }
+
+    .cta-description {
+        font-size: 1rem;
+    }
+
+    .cta-button {
+        font-size: 1.1rem;
+        padding: 10px 20px;
+    }
+}
+
+
+
+:root {
+    --primary-color: #2A6C96; /* Your primary color */
+    --background-light: #f4f7fc;
+    --text-dark: #1a1a1a;
+    --text-light: #555;
+    --shadow-light: rgba(0, 0, 0, 0.1);
+    --shadow-hover: rgba(0, 0, 0, 0.2);
+}
+
+.advantages {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin: 50px auto;
+    padding: 30px;
+    max-width: 1200px;
+    background: var(--background-light);
+    border-radius: 12px;
+    box-shadow: 0px 6px 20px var(--shadow-light);
+}
+
+.advantage-item {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    box-shadow: 0px 4px 12px var(--shadow-light);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.advantage-item i {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 12px;
+    transition: color 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+.advantage-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0px 8px 25px var(--shadow-hover);
+}
+
+.advantage-item:hover i {
+    color: #1E5476; /* Slightly darker shade of your primary color */
+    transform: scale(1.1);
+}
+
+.advantage-text {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    text-transform: capitalize;
+}
+
+@media (max-width: 768px) {
+    .advantages {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        padding: 20px;
+    }
+
+    .advantage-item {
+        padding: 15px;
+    }
+
+    .advantage-item i {
+        font-size: 2rem;
+    }
+
+    .advantage-text {
+        font-size: 1rem;
+    }
+}
+
+
+
+/* General styles for the gallery container */
+.gallery-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    margin: 20px auto;
+    max-width: 1200px; /* Maximum width for the gallery */
+}
+
+/* Main image styles */
+.main-image {
+    flex: 1; /* Takes up the majority of the space */
+    margin-right: 20px; /* Space between main image and thumbnails */
+}
+
+.main-gallery-image {
+    width: 100%; /* Full width of the container */
+    height: auto; /* Maintain aspect ratio */
+    border-radius: 8px; /* Rounded corners */
+    transition: opacity 0.5s ease-in-out; /* Smooth fade transition */
+}
+
+/* Thumbnail container styles */
+.thumbnail-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Styles for each thumbnail item */
+.thumbnail-item {
+    margin: 10px 0; /* Space between thumbnails */
+    cursor: pointer; /* Pointer cursor on hover */
+    transition: transform 0.3s; /* Smooth scaling effect */
+}
+
+.thumbnail-image {
+    width: 100px; /* Fixed width for thumbnails */
+    height: auto; /* Maintain aspect ratio */
+    border-radius: 4px; /* Rounded corners */
+}
+
+/* Hover effect for thumbnails */
+.thumbnail-item:hover {
+    transform: scale(1.05); /* Slightly enlarge on hover */
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+    .gallery-container {
+        flex-direction: column; /* Stack items on smaller screens */
+        align-items: center; /* Center align */
+    }
+
+    .main-image {
+        margin-right: 0; /* Remove right margin */
+        margin-bottom: 20px; /* Add bottom margin */
+    }
+
+    .thumbnail-container {
+        flex-direction: row; /* Arrange thumbnails in a row */
+        flex-wrap: wrap; /* Allow wrapping */
+        justify-content: center; /* Center align */
+    }
+
+    .thumbnail-item {
+        margin: 5px; /* Adjust margin for smaller screens */
+    }
+}
