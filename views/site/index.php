@@ -362,8 +362,8 @@ CSS
 <section class="about-section animate__animated animate__fadeInUp">
     <div class="about-content">
         <div class="about-header">
-            <span class="about-badge animate__animated animate__fadeInDown" style="color: #fff !important;">Who We Are</span>
             <h1 class="animate__animated animate__fadeInUp">About Us</h1>
+            <div class="title-underline"></div>
         </div>
         <p>
             <span>Bestway Facade CO. L.L.C</span> is a rapidly emerging company in the UAE market, 

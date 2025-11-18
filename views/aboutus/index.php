@@ -56,9 +56,11 @@ JS
 ?>
 
 <!-- Hero Banner Section -->
-<section class="hero-banner" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(42, 108, 150, 0.6)), url('<?= $root ?>/assets/background-images/top-aluminium-louvers.webp') center/cover no-repeat; color: #fff; text-align: center; padding: 120px 20px 80px; margin-top: 110px; position: relative; z-index: 1; min-height: 50vh; display: flex; flex-direction: column; justify-content: center; align-items: center;">
-    <h1 class="animate__animated animate__fadeInDown" style="font-size: 48px; font-weight: 700; margin-bottom: 10px; color: #fff;">About Us</h1>
-    <p class="animate__animated animate__fadeInUp animate__delay-1s" style="font-size: 18px; opacity: 0.9; color: #fff;">Redefining Spaces with <strong style="color: #fff;">Years of Mastery</strong> in Facade Design!</p>
+<section class="hero-banner">
+    <div class="hero-content">
+        <h1 class="animate__animated animate__fadeInDown">About Us</h1>
+        <p class="animate__animated animate__fadeInUp animate__delay-1s">Redefining Spaces with <strong>Years of Mastery</strong> in Facade Design!</p>
+    </div>
 </section>
 
 <!-- UAE Support Section -->

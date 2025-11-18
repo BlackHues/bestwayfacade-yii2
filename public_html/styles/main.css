@@ -365,7 +365,7 @@ img {
     background: rgba(255, 255, 255, 0.98);
     backdrop-filter: blur(20px);
     border-radius: 24px;
-    padding: 70px 60px;
+    padding: 80px 60px;
     max-width: 1000px;
     margin: 0 auto;
     box-shadow: 0 20px 60px rgba(42, 108, 150, 0.1);
@@ -376,7 +376,8 @@ img {
 }
 
 .about-header {
-    margin-bottom: 30px;
+    margin-bottom: 40px;
+    text-align: center;
 }
 
 .about-badge {
@@ -395,15 +396,25 @@ img {
 }
 
 .about-content h1 {
-    font-size: 3rem;
+    font-size: 3.5rem;
     color: var(--primary-color);
-    margin-bottom: 0;
-    margin-top: 10px;
+    margin-bottom: 20px;
+    margin-top: 0;
     font-weight: 700;
     font-family: 'Josefin Sans', sans-serif;
     line-height: 1.2;
     position: relative;
     padding-bottom: 0;
+    text-align: center;
+}
+
+.title-underline {
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    margin: 0 auto;
+    border-radius: 2px;
+    margin-top: 15px;
 }
 
 .about-content h1::after {
@@ -412,10 +423,14 @@ img {
 
 .about-content p {
     color: var(--text-light);
-    line-height: 2;
+    line-height: 1.9;
     font-size: 1.15rem;
     margin-bottom: 25px;
     font-weight: 400;
+    text-align: center;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 .about-content span {
@@ -540,9 +555,15 @@ img {
     }
 
     .about-content h1 {
-        font-size: 2.2rem;
-        margin-bottom: 25px;
-        margin-top: 8px;
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+        margin-top: 0;
+    }
+
+    .title-underline {
+        width: 60px;
+        height: 3px;
+        margin-top: 12px;
     }
 
     .about-content p {
@@ -589,7 +610,13 @@ img {
     }
 
     .about-content h1 {
-        font-size: 1.8rem;
+        font-size: 2rem;
+    }
+
+    .title-underline {
+        width: 50px;
+        height: 3px;
+        margin-top: 10px;
     }
 
     .whatsapp-float {

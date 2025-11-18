@@ -49,15 +49,15 @@ body {
 }
 
 .hero-banner {
-    background: linear-gradient(rgba(0,0,0,0.5), rgba(42, 108, 150, 0.6)), 
-                url('{$root}/assets/our-products/Glass-Handrails-Balustrades.jpg') center/cover no-repeat;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(42, 108, 150, 0.5)), 
+                url('{$root}/assets/banners/human-resources-hr-management-recruitment-employment-headhunting-concept (1).jpg') center/cover no-repeat;
     color: #fff;
     text-align: center;
     padding: 120px 20px 80px;
     margin-top: 110px;
     position: relative;
     z-index: 1;
-    min-height: 50vh;
+    min-height: 60vh;
     display: flex;
     flex-direction: column;
     justify-content: center;

@@ -59,14 +59,14 @@ body {
 /* Hero Banner */
 .hero-banner {
     position: relative;
-    background: linear-gradient(rgba(0,0,0,0.5), rgba(42, 108, 150, 0.6)), 
-                url('{$root}/assets/background-images/top-designs-windows.webp') center/cover no-repeat;
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(42, 108, 150, 0.4)), 
+                url('{$root}/assets/banners/bestwayfacade-divisions.jpg') center/cover no-repeat;
     color: #fff;
     padding: 120px 20px 80px;
     text-align: center;
     margin-top: 110px;
     z-index: 1;
-    min-height: 50vh;
+    min-height: 60vh;
     display: flex;
     flex-direction: column;
     justify-content: center;

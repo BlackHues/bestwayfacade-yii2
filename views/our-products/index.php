@@ -417,9 +417,11 @@ CSS
 ?>
 
 <!-- Hero Banner -->
-<section class="hero-banner" style="background: linear-gradient(135deg, #2A6C96 0%, #244d6e 50%, #4a9bd8 100%); color: #fff; text-align: center; padding: 120px 20px 80px; margin-top: 110px; position: relative; z-index: 1; min-height: 50vh; display: flex; flex-direction: column; justify-content: center; align-items: center;">
-    <h1 class="animate__animated animate__fadeInDown" style="font-size: 48px; font-weight: 700; margin-bottom: 10px; color: #fff;">Our Products</h1>
-    <p class="animate__animated animate__fadeInUp animate__delay-1s" style="font-size: 18px; opacity: 0.9; color: #fff;">Premium Aluminium & Glass Solutions for Modern Architecture</p>
+<section class="hero-banner">
+    <div class="hero-content">
+        <h1 class="animate__animated animate__fadeInDown">Our Products</h1>
+        <p class="animate__animated animate__fadeInUp animate__delay-1s">Premium Aluminium & Glass Solutions for Modern Architecture</p>
+    </div>
 </section>
 
 <div class="products-page-wrapper">

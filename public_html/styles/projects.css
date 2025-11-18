@@ -5,9 +5,9 @@
 }
 
 .hero-intro-section {
-    min-height: 50vh;
-    background-image: linear-gradient(to bottom right, rgba(42, 108, 150, 0.7), rgba(0, 0, 0, 0.6)), 
-        url('../assets/background-images/top-aluminium-louvers.webp');
+    min-height: 60vh;
+    background-image: linear-gradient(to bottom right, rgba(42, 108, 150, 0.3), rgba(0, 0, 0, 0.6)), 
+        url('../assets/banners/bestwayfacade-project-uae.jpg');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
