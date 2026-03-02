@@ -9,7 +9,7 @@ $this->title = 'Careers - Join Our Team | Bestway Facade Co.';
 
 $root = Yii::$app->request->baseUrl;
 $primaryColor = "#2A6C96";
-$email = "bestwayfacadecompany@gmail.com";
+$email = "hr@bestwayfc.com";
 $siteUrl = 'https://www.bestwayfc.com';
 $pageUrl = $siteUrl . '/careers';
 $pageDescription = 'Join Bestway Facade Co. and build your career in the facade industry. Explore exciting job opportunities in aluminium fabrication, glazing, and architectural solutions in the UAE.';

@@ -17,7 +17,7 @@ $root = Yii::$app->request->baseUrl;
                     </div>
                     <div class="contact-text">
                         <span class="contact-label">Write to us</span>
-                        <a href="mailto:bestwayfacadecompany@gmail.com" class="contact-value">bestwayfacadecompany@gmail.com</a>
+                        <a href="mailto:sales@bestwayfc.com" class="contact-value">sales@bestwayfc.com</a>
                     </div>
                 </div>
                 <div class="contact-item">
