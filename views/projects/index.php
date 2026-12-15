@@ -160,6 +160,36 @@ $this->registerJsFile('https://unpkg.com/aos@2.3.4/dist/aos.js', ['depends' => [
         </div>
     </section>
 
+    <!-- 2B. FACADE MOTION HIGHLIGHTS -->
+    <section class="nova-section" style="padding-top: 10px; padding-bottom: 44px;">
+        <div class="nova-container">
+            <div class="nova-section-header text-center" data-aos="fade-up">
+                <h2 class="nova-heading">Facades <span>In Motion</span></h2>
+                <p class="nova-lead mx-auto">Architectural glass, structural precision, and contemporary skyline aesthetics.</p>
+            </div>
+            <div class="nova-video-reel-grid" style="grid-template-columns: repeat(2, 1fr);">
+                <div class="nova-video-card" style="min-height: 300px;" data-aos="fade-up">
+                    <video autoplay muted loop playsinline preload="metadata" poster="<?= Html::encode($root . '/assets/slide/homepage-slide-02.webp') ?>">
+                        <source src="<?= Html::encode($root . '/assets/video/glass-facade-2.mp4') ?>" type="video/mp4">
+                    </video>
+                    <div class="nova-video-card-overlay">
+                        <h3>Structural Glazing &amp; Curtainwalls</h3>
+                        <p>Precision-engineered glass elevations built for UAE climate performance.</p>
+                    </div>
+                </div>
+                <div class="nova-video-card" style="min-height: 300px;" data-aos="fade-up" data-aos-delay="120">
+                    <video autoplay muted loop playsinline preload="metadata" poster="<?= Html::encode($root . '/assets/slide/homepage-slide-03.webp') ?>">
+                        <source src="<?= Html::encode($root . '/assets/video/skyline-tower.mp4') ?>" type="video/mp4">
+                    </video>
+                    <div class="nova-video-card-overlay">
+                        <h3>Landmark Commercial &amp; Residential</h3>
+                        <p>Turnkey facade design, CNC fabrication, and certified on-site installation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- 3. CTA BANNER -->
     <section class="nova-section nova-cta-section">
         <div class="nova-container">

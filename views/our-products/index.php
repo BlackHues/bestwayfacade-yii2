@@ -95,12 +95,11 @@ if (!empty($selectedCategory) && !empty($productsByCategory)) {
 ?>
 
 <main class="nova-page">
-    <!-- 1. ARCHITECTURAL MIST HERO -->
+    <!-- 1. LIVE ARCHITECTURAL VIDEO MIST HERO -->
     <section class="nova-page-hero">
-        <?= Html::img($root . '/assets/slide/homepage-slide-04.webp', [
-            'alt' => 'Bestway Facade Products',
-            'class' => 'nova-page-hero-bg nova-ken-burns'
-        ]) ?>
+        <video class="nova-page-hero-video" autoplay muted loop playsinline preload="auto" poster="<?= Html::encode($root . '/assets/slide/homepage-slide-04.webp') ?>">
+            <source src="<?= Html::encode($root . '/assets/video/glass-facade-1.mp4') ?>" type="video/mp4">
+        </video>
         <div class="nova-page-hero-mist"></div>
         <div class="nova-container">
             <div class="nova-page-hero-content">

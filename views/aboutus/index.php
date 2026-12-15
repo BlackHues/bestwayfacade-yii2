@@ -77,13 +77,36 @@ JS
         </div>
     </section>
 
-    <!-- 2. UAE ARCHITECTURAL HERITAGE QUOTE -->
+    <!-- 2. UAE ARCHITECTURAL HERITAGE FEATURE -->
     <section class="nova-section" style="padding-bottom: 36px;">
         <div class="nova-container">
-            <div class="nova-quote-card" data-aos="fade-up">
-                <p>
-                    We thank the UAE government for its continuous support and visionary real estate developments, creating remarkable opportunities for the facade industry. The UAE continues to inspire the architectural world with its wonders, becoming an <strong>&ldquo;encyclopedia of the facade industry.&rdquo;</strong>
-                </p>
+            <div class="nova-uae-feature" data-aos="fade-up">
+                <div class="nova-uae-copy">
+                    <span class="nova-uae-quote-mark" aria-hidden="true">&ldquo;</span>
+                    <h2 class="nova-uae-heading">Inspired by the <span>UAE Skyline</span></h2>
+                    <p class="nova-uae-text">
+                        We thank the UAE government for its continuous support and visionary real estate developments, creating remarkable opportunities for the facade industry. The UAE continues to inspire the architectural world with its wonders, becoming an <strong>&ldquo;encyclopedia of the facade industry.&rdquo;</strong>
+                    </p>
+                    <div class="nova-uae-metrics">
+                        <div class="nova-uae-metric">
+                            <strong>2001</strong>
+                            <span>Group Heritage</span>
+                        </div>
+                        <div class="nova-uae-metric">
+                            <strong>UAE</strong>
+                            <span>Dubai &amp; Sharjah</span>
+                        </div>
+                        <div class="nova-uae-metric">
+                            <strong>Turnkey</strong>
+                            <span>Design to Handover</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="nova-uae-visual">
+                    <video autoplay muted loop playsinline preload="metadata" poster="<?= Html::encode($root . '/assets/slide/homepage-slide-04.webp') ?>">
+                        <source src="<?= Html::encode($root . '/assets/video/skyline-tower.mp4') ?>" type="video/mp4">
+                    </video>
+                </div>
             </div>
         </div>
     </section>

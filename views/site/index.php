@@ -139,6 +139,54 @@ jQuery(document).ready(function($) {
         }, { threshold: 0.4 });
         counters.forEach(function(el) { obs.observe(el); });
     }
+
+    // Hover preview + click lightbox for interactive video thumbnails
+    var videoCards = document.querySelectorAll('.nova-video-thumb-card');
+    var modal = document.getElementById('novaVideoModal');
+    var modalPlayer = document.getElementById('novaVideoModalPlayer');
+    var modalTitle = document.getElementById('novaVideoModalTitle');
+    var modalClose = document.getElementById('novaVideoModalClose');
+
+    videoCards.forEach(function(card) {
+        var preview = card.querySelector('video');
+        card.addEventListener('mouseenter', function() {
+            if (preview) preview.play().catch(function() {});
+        });
+        card.addEventListener('mouseleave', function() {
+            if (preview) { preview.pause(); preview.currentTime = 0; }
+        });
+        card.addEventListener('click', function() {
+            if (!modal || !modalPlayer) return;
+            modalTitle.textContent = card.getAttribute('data-video-title') || 'Showcase';
+            modalPlayer.src = card.getAttribute('data-video-src');
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            modalPlayer.play().catch(function() {});
+        });
+    });
+
+    function closeVideoModal() {
+        if (!modal || !modalPlayer) return;
+        modal.classList.remove('active');
+        modal.setAttribute('aria-hidden', 'true');
+        modalPlayer.pause();
+        modalPlayer.removeAttribute('src');
+        modalPlayer.load();
+        document.body.style.overflow = '';
+    }
+
+    if (modalClose) modalClose.addEventListener('click', closeVideoModal);
+    if (modal) {
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) closeVideoModal();
+        });
+    }
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && modal && modal.classList.contains('active')) {
+            closeVideoModal();
+        }
+    });
 });
 JS
 );
@@ -182,12 +230,19 @@ JS
                 </div>
             </div>
 
-            <!-- Slide 2: Cinematic Ken Burns Motion -->
-            <div class="nova-hero-slide">
-                <?= Html::img($root . '/assets/slide/homepage-slide-02.webp', [
-                    'alt' => 'Bestway Facade - Structural Glass Curtainwalls',
-                    'class' => 'nova-hero-bg nova-ken-burns'
-                ]) ?>
+            <!-- Slide 2: Live Architectural Glass Facade Video -->
+            <div class="nova-hero-slide is-video-slide">
+                <video
+                    class="nova-hero-video"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                    poster="<?= Html::encode($root . '/assets/slide/homepage-slide-02.webp') ?>"
+                >
+                    <source src="<?= Html::encode($root . '/assets/video/glass-facade-1.mp4') ?>" type="video/mp4">
+                </video>
                 <div class="nova-hero-mist"></div>
                 <div class="nova-container">
                     <div class="nova-hero-content">
@@ -209,12 +264,19 @@ JS
                 </div>
             </div>
 
-            <!-- Slide 3: Cinematic Ken Burns Motion -->
-            <div class="nova-hero-slide">
-                <?= Html::img($root . '/assets/slide/homepage-slide-03.webp', [
-                    'alt' => 'Bestway Facade - Premium Cladding and Envelope Systems',
-                    'class' => 'nova-hero-bg nova-ken-burns-alt'
-                ]) ?>
+            <!-- Slide 3: Live Modern Skyline Tower Video -->
+            <div class="nova-hero-slide is-video-slide">
+                <video
+                    class="nova-hero-video"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                    poster="<?= Html::encode($root . '/assets/slide/homepage-slide-03.webp') ?>"
+                >
+                    <source src="<?= Html::encode($root . '/assets/video/skyline-tower.mp4') ?>" type="video/mp4">
+                </video>
                 <div class="nova-hero-mist"></div>
                 <div class="nova-container">
                     <div class="nova-hero-content">
@@ -424,12 +486,11 @@ JS
                     </div>
                 </div>
 
-                <!-- Right Column: Tall Featured Motion Showcase Card -->
+                <!-- Right Column: Tall Featured Live Motion Showcase Card -->
                 <div class="nova-gallery-featured" data-aos="fade-up" data-aos-delay="120">
-                    <?= Html::img($root . '/assets/slide/homepage-slide-03.webp', [
-                        'alt' => 'Sculptural Architectural Facade by Bestway',
-                        'class' => 'nova-ken-burns'
-                    ]) ?>
+                    <video autoplay muted loop playsinline preload="metadata" poster="<?= Html::encode($root . '/assets/slide/homepage-slide-03.webp') ?>">
+                        <source src="<?= Html::encode($root . '/assets/video/glass-facade-1.mp4') ?>" type="video/mp4">
+                    </video>
                     <div class="nova-featured-overlay">
                         <p>
                             Sculptural <span>architecture</span>,<br>
@@ -444,6 +505,70 @@ JS
             </div>
         </div>
     </section>
+
+    <!-- 4B. ARCHITECTURE IN MOTION — INTERACTIVE VIDEO THUMBNAILS -->
+    <section class="nova-section nova-video-reel-section">
+        <div class="nova-container">
+            <div class="nova-section-header text-center" data-aos="fade-up">
+                <h2 class="nova-heading">Architecture <span>In Motion</span></h2>
+                <p class="nova-lead mx-auto">Hover to preview or click any showcase clip to watch our architectural facade inspiration in full view.</p>
+            </div>
+
+            <div class="nova-video-reel-grid">
+                <div class="nova-video-thumb-card" data-aos="fade-up" data-aos-delay="0" data-video-src="<?= Html::encode($root . '/assets/video/glass-facade-1.mp4') ?>" data-video-title="Curtainwall &amp; Structural Glazing">
+                    <video muted loop playsinline preload="metadata" poster="<?= Html::encode($root . '/assets/slide/homepage-slide-02.webp') ?>">
+                        <source src="<?= Html::encode($root . '/assets/video/glass-facade-1.mp4') ?>" type="video/mp4">
+                    </video>
+                    <div class="nova-video-thumb-overlay">
+                        <div class="nova-play-circle"><i class="fas fa-play"></i></div>
+                        <div class="nova-video-thumb-meta">
+                            <h4>Curtainwall &amp; Structural Glazing</h4>
+                            <p>Seamless glass elevations engineered for clarity and thermal control.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nova-video-thumb-card" data-aos="fade-up" data-aos-delay="100" data-video-src="<?= Html::encode($root . '/assets/video/skyline-tower.mp4') ?>" data-video-title="High-Rise Architectural Envelopes">
+                    <video muted loop playsinline preload="metadata" poster="<?= Html::encode($root . '/assets/slide/homepage-slide-03.webp') ?>">
+                        <source src="<?= Html::encode($root . '/assets/video/skyline-tower.mp4') ?>" type="video/mp4">
+                    </video>
+                    <div class="nova-video-thumb-overlay">
+                        <div class="nova-play-circle"><i class="fas fa-play"></i></div>
+                        <div class="nova-video-thumb-meta">
+                            <h4>High-Rise Architectural Envelopes</h4>
+                            <p>Unitized aluminium systems tailored for landmark UAE towers.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nova-video-thumb-card" data-aos="fade-up" data-aos-delay="200" data-video-src="<?= Html::encode($root . '/assets/video/glass-facade-2.mp4') ?>" data-video-title="Precision Cladding &amp; Daylight Systems">
+                    <video muted loop playsinline preload="metadata" poster="<?= Html::encode($root . '/assets/slide/homepage-slide-04.webp') ?>">
+                        <source src="<?= Html::encode($root . '/assets/video/glass-facade-2.mp4') ?>" type="video/mp4">
+                    </video>
+                    <div class="nova-video-thumb-overlay">
+                        <div class="nova-play-circle"><i class="fas fa-play"></i></div>
+                        <div class="nova-video-thumb-meta">
+                            <h4>Precision Cladding &amp; Skylights</h4>
+                            <p>Weather-sealed ACP cladding, louvers, and daylight canopies.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Lightbox Modal -->
+    <div class="nova-video-modal" id="novaVideoModal" aria-hidden="true">
+        <div class="nova-video-modal-dialog">
+            <div class="nova-video-modal-head">
+                <h4 id="novaVideoModalTitle">Showcase</h4>
+                <button type="button" class="nova-video-modal-close" id="novaVideoModalClose" aria-label="Close video">
+                    <i class="fas fa-xmark"></i>
+                </button>
+            </div>
+            <video id="novaVideoModalPlayer" controls playsinline></video>
+        </div>
+    </div>
 
     <!-- 5. FULL-WIDTH ARCHITECTURAL CTA BANNER -->
     <section class="nova-section nova-cta-section">
