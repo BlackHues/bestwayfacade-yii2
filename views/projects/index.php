@@ -35,131 +35,175 @@ $this->registerMetaTag(['name' => 'twitter:image', 'content' => $pageImage]);
 // Canonical
 $this->registerLinkTag(['rel' => 'canonical', 'href' => $pageUrl]);
 
-$this->registerCssFile('styles/projects.css', ['depends' => [app\assets\AppAsset::class]]);
-$this->registerCssFile('https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css');
-$this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css');
-$this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css');
-$this->registerJsFile('https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js', ['depends' => [yii\web\JqueryAsset::class]]);
+$this->registerCssFile('https://unpkg.com/aos@2.3.4/dist/aos.css');
+$this->registerJsFile('https://unpkg.com/aos@2.3.4/dist/aos.js', ['depends' => [yii\web\JqueryAsset::class]]);
 ?>
 
-<section class="hero-intro-section d-flex align-items-center">
-  <div class="container text-center text-white">
-    <h1 class="display-5 fw-bold mb-3 animate__animated animate__fadeInDown" style="color: #fff;">Engineering Iconic Façades</h1>
-    <p class="lead animate__animated animate__fadeInUp animate__delay-1s" style="color: #fff;">Bestway Facade Co. delivers design-driven cladding and glazing excellence across the Gulf — blending architecture with precision and modern aesthetics.</p>
-    <a href="#projects" class="btn btn-outline-light mt-4 px-4 py-2 animate__animated animate__fadeInUp animate__delay-2s">Explore Our Projects</a>
-  </div>
-</section>
-
-<section class="our-projects py-5" id="projects">
-  <div class="container">
-    <div class="text-center mb-5">
-      <h2 class="fw-bold text-uppercase animate__animated animate__fadeInDown">Our Projects</h2>
-      <p class="text-muted animate__animated animate__fadeInUp">Explore some of our remarkable façade and cladding works across the UAE.</p>
-    </div>
-
-    <?php if (empty($projects)): ?>
-      <div class="text-center py-5">
-        <p class="text-muted">No projects available at the moment. Please check back later.</p>
-      </div>
-    <?php else: ?>
-      <?php 
-      $index = 0;
-      foreach ($projects as $project): 
-        $index++;
-        $isEven = $index % 2 == 0;
-      ?>
-        <div class="project-card mb-5 animate__animated animate__fadeInUp <?= $isEven ? 'project-card-right' : 'project-card-left' ?>" style="animation-delay: <?= ($index - 1) * 0.15 ?>s;">
-          <div class="row g-0 align-items-center <?= $isEven ? 'flex-row-reverse' : '' ?>">
-            <div class="col-lg-6">
-              <div class="main-image position-relative project-toggle" data-target="#project<?= $project->id ?>">
-                <?php if ($project->main_image): ?>
-                  <?= Html::img($root . $project->main_image, ['class' => 'img-fluid w-100', 'alt' => $project->title]) ?>
-                <?php else: ?>
-                  <div class="img-fluid w-100 bg-secondary d-flex align-items-center justify-content-center" style="height: 400px;">
-                    <i class="fas fa-image fa-3x text-white"></i>
-                  </div>
-                <?php endif; ?>
-                <div class="project-title-main">
-                  <h4><?= Html::encode($project->title) ?></h4>
+<main class="nova-page">
+    <!-- 1. AMBIENT VIDEO ARCHITECTURAL MIST HERO -->
+    <section class="nova-page-hero">
+        <video class="nova-page-hero-video" autoplay muted loop playsinline preload="auto" poster="<?= Html::encode($root . '/assets/slide/homepage-slide-03.webp') ?>">
+            <source src="<?= Html::encode($root . '/assets/video/slide-0.mp4') ?>" type="video/mp4">
+        </video>
+        <div class="nova-page-hero-mist"></div>
+        <div class="nova-container">
+            <div class="nova-page-hero-content">
+                <h1 class="nova-page-title">Iconic <span>Projects</span></h1>
+                <p class="nova-page-lead">
+                    Design-driven cladding, curtainwalls, and architectural glazing delivered with precision across landmark developments in the UAE.
+                </p>
+                <div class="nova-hero-cta-row">
+                    <a href="#projects" class="nova-pill-btn">
+                        Explore Portfolio <i class="fas fa-arrow-down"></i>
+                    </a>
+                    <a href="<?= Url::to(['/contactus/index']) ?>" class="nova-pill-btn-outline">
+                        Start a Project
+                    </a>
                 </div>
-                <div class="overlay d-flex align-items-center justify-content-center">
-                  <h4 class="text-white fw-semibold mb-0"><?= Html::encode($project->title) ?></h4>
-                </div>
-              </div>
             </div>
-            <div class="col-lg-6">
-              <div class="project-info">
-                <div class="project-meta">
-                  <?php if ($project->location): ?>
-                    <span class="project-location"><i class="fas fa-map-marker-alt"></i> <?= Html::encode($project->location) ?></span>
-                  <?php endif; ?>
-                  <?php if ($project->project_type): ?>
-                    <span class="project-type"><?= Html::encode($project->project_type) ?></span>
-                  <?php endif; ?>
-                </div>
-                <?php if ($project->subtitle): ?>
-                  <h3 class="project-subtitle"><?= Html::encode($project->subtitle) ?></h3>
-                <?php endif; ?>
-                <?php if ($project->description): ?>
-                  <p class="project-description"><?= nl2br(Html::encode($project->description)) ?></p>
-                <?php endif; ?>
-                <button class="btn btn-view-details project-toggle" data-target="#project<?= $project->id ?>">
-                  View Gallery <i class="fas fa-arrow-right ms-2"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="project-details" id="project<?= $project->id ?>">
-            <div class="content">
-              <div class="gallery-header">
-                <h5>Project Gallery</h5>
-                <p class="gallery-subtitle"><?= Html::encode($project->title) ?></p>
-              </div>
-              <div class="project-gallery">
-                <?php if (!empty($project->projectImages)): ?>
-                  <?php foreach ($project->projectImages as $image): ?>
-                    <div class="gallery-item">
-                      <?= Html::img($root . $image->image_path, ['class' => 'img-fluid', 'alt' => $image->alt_text ?: $project->title]) ?>
-                    </div>
-                  <?php endforeach; ?>
-                <?php elseif ($project->main_image): ?>
-                  <div class="gallery-item">
-                    <?= Html::img($root . $project->main_image, ['class' => 'img-fluid', 'alt' => $project->title]) ?>
-                  </div>
-                <?php else: ?>
-                  <p class="text-muted text-center">No gallery images available.</p>
-                <?php endif; ?>
-              </div>
-            </div>
-          </div>
         </div>
-      <?php endforeach; ?>
-    <?php endif; ?>
-  </div>
-</section>
+    </section>
+
+    <!-- 2. EDITORIAL PROJECTS LIST -->
+    <section class="nova-section" id="projects">
+        <div class="nova-container">
+            <div class="nova-section-header text-center" data-aos="fade-up">
+                <h2 class="nova-heading">Featured <span>Portfolio</span></h2>
+                <p class="nova-lead mx-auto">Click any project to expand its architectural gallery and explore our facade craftsmanship up close.</p>
+            </div>
+
+            <?php if (empty($projects)): ?>
+                <div class="nova-soft-surface text-center">
+                    <h3 class="mb-2">No projects available yet</h3>
+                    <p class="text-muted mb-0">Please check back soon for our latest completed architectural works.</p>
+                </div>
+            <?php else: ?>
+                <?php
+                $index = 0;
+                foreach ($projects as $project):
+                    $index++;
+                    $isEven = $index % 2 === 0;
+                ?>
+                    <article class="nova-project-card <?= $isEven ? 'is-reversed' : '' ?>" data-aos="fade-up" data-aos-delay="<?= min(($index - 1) * 80, 240) ?>">
+                        <div class="nova-project-main">
+                            <div class="nova-project-media project-toggle" data-target="#project<?= $project->id ?>">
+                                <?php if ($project->main_image): ?>
+                                    <?= Html::img($root . $project->main_image, ['alt' => $project->title]) ?>
+                                <?php else: ?>
+                                    <?= Html::img($root . '/assets/projects/main.jpg', ['alt' => $project->title]) ?>
+                                <?php endif; ?>
+                                <div class="nova-project-media-caption">
+                                    <h3><?= Html::encode($project->title) ?></h3>
+                                </div>
+                            </div>
+
+                            <div class="nova-project-info">
+                                <div class="nova-meta-chips">
+                                    <?php if ($project->location): ?>
+                                        <span class="nova-chip">
+                                            <i class="fas fa-map-marker-alt"></i> <?= Html::encode($project->location) ?>
+                                        </span>
+                                    <?php endif; ?>
+                                    <?php if ($project->project_type): ?>
+                                        <span class="nova-chip is-solid">
+                                            <?= Html::encode($project->project_type) ?>
+                                        </span>
+                                    <?php endif; ?>
+                                </div>
+
+                                <h4><?= Html::encode($project->subtitle ?: $project->title) ?></h4>
+
+                                <?php if ($project->description): ?>
+                                    <p><?= nl2br(Html::encode($project->description)) ?></p>
+                                <?php endif; ?>
+
+                                <div>
+                                    <button type="button" class="nova-pill-btn project-toggle" data-target="#project<?= $project->id ?>" style="border: none; cursor: pointer;">
+                                        View Gallery <i class="fas fa-images"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Expandable Gallery Drawer -->
+                        <div class="nova-project-drawer" id="project<?= $project->id ?>">
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                                <div>
+                                    <h4 class="mb-0" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; color: #111827;">
+                                        <?= Html::encode($project->title) ?>
+                                    </h4>
+                                </div>
+                                <button type="button" class="nova-pill-btn-outline project-toggle" data-target="#project<?= $project->id ?>" style="padding: 8px 18px; font-size: 0.84rem; cursor: pointer;">
+                                    Close <i class="fas fa-xmark ms-1"></i>
+                                </button>
+                            </div>
+
+                            <div class="nova-project-gallery-grid">
+                                <?php if (!empty($project->projectImages)): ?>
+                                    <?php foreach ($project->projectImages as $image): ?>
+                                        <div class="nova-project-gallery-item">
+                                            <?= Html::img($root . $image->image_path, ['alt' => $image->alt_text ?: $project->title]) ?>
+                                        </div>
+                                    <?php endforeach; ?>
+                                <?php elseif ($project->main_image): ?>
+                                    <div class="nova-project-gallery-item">
+                                        <?= Html::img($root . $project->main_image, ['alt' => $project->title]) ?>
+                                    </div>
+                                <?php else: ?>
+                                    <p class="text-muted mb-0">No gallery images available.</p>
+                                <?php endif; ?>
+                            </div>
+                        </div>
+                    </article>
+                <?php endforeach; ?>
+            <?php endif; ?>
+        </div>
+    </section>
+
+    <!-- 3. CTA BANNER -->
+    <section class="nova-section nova-cta-section">
+        <div class="nova-container">
+            <div class="nova-cta-banner" data-aos="fade-up">
+                <?= Html::img($root . '/assets/slide/homepage-slide-02.webp', [
+                    'alt' => 'Discuss Your Facade Project',
+                    'class' => 'nova-cta-bg nova-ken-burns-alt'
+                ]) ?>
+                <div class="nova-cta-gradient"></div>
+                <div class="nova-cta-content">
+                    <h2>Have A Project<br>In Mind?</h2>
+                    <p>Let our engineering team prepare technical proposals, drawings, and material samples for your upcoming development.</p>
+                    <a href="<?= Url::to(['/contactus/index']) ?>" class="nova-cta-btn">
+                        Request Consultation <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
 
 <?php
 $this->registerJs(<<<JS
-document.querySelectorAll('.project-toggle').forEach(item => {
-  item.addEventListener('click', () => {
-    const target = document.querySelector(item.getAttribute('data-target'));
-    const allDetails = document.querySelectorAll('.project-details');
+if (typeof AOS !== 'undefined') {
+    AOS.init({ duration: 750, easing: 'ease-out-cubic', once: true, offset: 50 });
+}
 
-    // Close all open sections first
-    allDetails.forEach(section => {
-      if (section !== target) section.classList.remove('active');
+document.querySelectorAll('.project-toggle').forEach(function(item) {
+    item.addEventListener('click', function() {
+        var target = document.querySelector(item.getAttribute('data-target'));
+        if (!target) return;
+
+        var isOpen = target.classList.contains('active');
+        document.querySelectorAll('.nova-project-drawer').forEach(function(section) {
+            section.classList.remove('active');
+        });
+
+        if (!isOpen) {
+            target.classList.add('active');
+            setTimeout(function() {
+                target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 250);
+        }
     });
-
-    // Toggle current
-    target.classList.toggle('active');
-
-    if (target.classList.contains('active')) {
-      setTimeout(() => {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 400);
-    }
-  });
 });
 JS
 );

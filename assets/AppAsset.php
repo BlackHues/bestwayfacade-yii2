@@ -15,6 +15,7 @@ class AppAsset extends AssetBundle
         'styles/global.css',
         'styles/navbar.css',
         'styles/main.css',
+        'styles/nova-pages.css',
         'styles/footer.css',
     ];
     public $js = [

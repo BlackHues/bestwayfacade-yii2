@@ -2,10 +2,12 @@
 
 /** @var yii\web\View $this */
 /** @var app\models\ContactForm $model */
+/** @var string $humanQuestion */
 
 use yii\helpers\Url;
 use yii\helpers\Html;
 use yii\widgets\ActiveForm;
+use app\models\ContactForm;
 
 $this->title = 'Contact Us - Get in Touch | Bestway Facade Co.';
 
@@ -36,207 +38,204 @@ $this->registerMetaTag(['name' => 'twitter:image', 'content' => $pageImage]);
 // Canonical
 $this->registerLinkTag(['rel' => 'canonical', 'href' => $pageUrl]);
 
-$this->registerCssFile('styles/contactus.css', ['depends' => [app\assets\AppAsset::class]]);
-$this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css');
-$this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css');
+$this->registerCssFile('https://unpkg.com/aos@2.3.4/dist/aos.css');
+$this->registerJsFile('https://unpkg.com/aos@2.3.4/dist/aos.js', ['depends' => [yii\web\JqueryAsset::class]]);
 
-$this->registerCss(<<<CSS
-body {
-    font-family: 'Open Sans', sans-serif;
-    background-color: #f7f9fc;
-    margin: 0;
-    padding: 0;
+$this->registerJs(<<<JS
+if (typeof AOS !== 'undefined') {
+    AOS.init({ duration: 750, easing: 'ease-out-cubic', once: true, offset: 50 });
 }
-
-.hero-banner {
-    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
-                url('{$root}/assets/background-images/male-hand-holding-smart-mobile-phone-with-phone-icon-call-now-business-communication-support-center-customer-service-technology-concept-neon-red-blue-light-background.jpg') center/cover no-repeat;
-    color: #fff;
-    text-align: center;
-    padding: 120px 20px 80px;
-    margin-top: 110px;
-    position: relative;
-    z-index: 1;
-    min-height: 50vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-}
-
-.hero-banner h1 {
-    font-size: 48px;
-    font-weight: 700;
-    margin-bottom: 10px;
-    color: #fff;
-}
-
-.hero-banner p {
-    font-size: 18px;
-    opacity: 0.9;
-    color: #fff;
-}
-
-.hero-banner strong {
-    color: #fff;
-}
-
-.contact-section {
-    display: flex;
-    flex-wrap: wrap;
-    max-width: 1100px;
-    margin: 80px auto;
-    background: #fff;
-    border-radius: 15px;
-    overflow: hidden;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-}
-
-.contact-image {
-    flex: 1;
-    min-width: 300px;
-    background: url('{$root}/assets/background-images/front-view-young-beautiful-lady-white-shirt-black-jacket-using-her-laptop-front-table-smiling-talking-phone-working-with-documents.jpg') center/cover no-repeat;
-}
-
-.contact-form-container {
-    flex: 1;
-    padding: 60px 40px;
-}
-
-.contact-form-container h2 {
-    color: #2A6C96;
-    font-weight: 700;
-    margin-bottom: 20px;
-    text-align: left;
-}
-
-.contact-form-container p {
-    color: #666;
-    margin-bottom: 25px;
-    text-align: left;
-}
-
-form input,
-form textarea {
-    width: 100%;
-    padding: 12px 15px;
-    margin-bottom: 15px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    font-size: 15px;
-    transition: 0.3s ease;
-}
-
-form input:focus,
-form textarea:focus {
-    border-color: #2A6C96;
-    outline: none;
-    box-shadow: 0 0 4px rgba(42,108,150,0.3);
-}
-
-button {
-    width: 100%;
-    padding: 12px;
-    background: #2A6C96;
-    color: #fff;
-    border: none;
-    border-radius: 6px;
-    font-size: 17px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: 0.3s ease;
-}
-
-button:hover {
-    background: #1e5579;
-}
-
-.contact-details {
-    margin-top: 30px;
-    color: #333;
-    text-align: left;
-}
-
-.contact-details p {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 10px;
-}
-
-.contact-details a {
-    color: #2A6C96;
-    text-decoration: none;
-}
-
-.contact-details a:hover {
-    text-decoration: underline;
-}
-
-@media (max-width: 992px) {
-    .contact-section {
-        flex-direction: column;
-    }
-    .contact-image {
-        height: 300px;
-    }
-    .contact-form-container {
-        padding: 40px 25px;
-    }
-}
-CSS
+JS
 );
+
+$humanQuestion = $humanQuestion ?? ContactForm::generateHumanChallenge();
 ?>
 
-<!-- Hero Banner -->
-<section class="hero-banner">
-    <h1 class="animate__animated animate__fadeInDown">Contact Us</h1>
-    <p class="animate__animated animate__fadeInUp animate__delay-1s">We'd love to hear from you — let's create something remarkable together.</p>
-</section>
-
-<!-- Contact Section -->
-<section class="contact-section">
-    <div class="contact-image animate__animated animate__fadeInLeft"></div>
-    <div class="contact-form-container animate__animated animate__fadeInRight">
-        <h2 class="animate__animated animate__fadeInDown">Get in Touch</h2>
-        <p class="animate__animated animate__fadeInUp">Have a project in mind? Our experts are ready to assist you in designing the perfect facade solution.</p>
-
-        <?php if (Yii::$app->session->hasFlash('success')): ?>
-            <div class="alert alert-success">
-                <?= Yii::$app->session->getFlash('success') ?>
+<main class="nova-page">
+    <!-- 1. ARCHITECTURAL MIST HERO -->
+    <section class="nova-page-hero">
+        <?= Html::img($root . '/assets/slide/homepage-slide-01.webp', [
+            'alt' => 'Contact Bestway Facade Co. LLC',
+            'class' => 'nova-page-hero-bg nova-ken-burns'
+        ]) ?>
+        <div class="nova-page-hero-mist"></div>
+        <div class="nova-container">
+            <div class="nova-page-hero-content">
+                <h1 class="nova-page-title">Contact <span>Us</span></h1>
+                <p class="nova-page-lead">
+                    Have a project in mind? Select your requirements below and our UAE facade specialists will prepare a tailored engineering consultation.
+                </p>
             </div>
-        <?php endif; ?>
+        </div>
+    </section>
 
-        <?php if (Yii::$app->session->hasFlash('error')): ?>
-            <div class="alert alert-danger">
-                <?= Yii::$app->session->getFlash('error') ?>
+    <!-- 2. TWO-COLUMN ARCHITECTURAL CONTACT CARD -->
+    <section class="nova-section">
+        <div class="nova-container">
+            <div class="nova-contact-shell" data-aos="fade-up">
+                <!-- Left: Solid Royal Blue Information Panel -->
+                <div class="nova-contact-panel">
+                    <div>
+                        <h2>Let's Start Your<br>Project</h2>
+                        <p>Reach out to our Dubai office or Sharjah headquarters for architectural facade proposals and site consultations.</p>
+
+                        <div class="nova-contact-list">
+                            <div class="nova-contact-item">
+                                <i class="fa-solid fa-envelope"></i>
+                                <div>
+                                    <small>Email</small>
+                                    <a href="mailto:sales@bestwayfc.com">sales@bestwayfc.com</a>
+                                </div>
+                            </div>
+
+                            <div class="nova-contact-item">
+                                <i class="fa-solid fa-phone"></i>
+                                <div>
+                                    <small>Phone (UAE)</small>
+                                    <a href="tel:+97165300340">+971 6530 0340</a>
+                                </div>
+                            </div>
+
+                            <div class="nova-contact-item">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <div>
+                                    <small>Dubai Office</small>
+                                    <span>Za'abeel Street, Al Karama, Dubai, UAE</span>
+                                </div>
+                            </div>
+
+                            <div class="nova-contact-item">
+                                <i class="fa-solid fa-industry"></i>
+                                <div>
+                                    <small>Sharjah HQ &amp; Factory</small>
+                                    <span>Industrial Area 7, Sharjah, UAE</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-3">
+                        <a href="https://wa.me/971562077453" target="_blank" rel="noopener noreferrer" class="nova-cta-btn">
+                            <i class="fab fa-whatsapp"></i> Chat on WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right: Structured Anti-Spam Inquiry Form -->
+                <div class="nova-contact-form-wrap">
+                    <h3>Request A Consultation</h3>
+                    <p class="nova-form-sub">Choose your project details from the dropdowns below so we can route your request to the right engineer.</p>
+
+                    <?php if (Yii::$app->session->hasFlash('success')): ?>
+                        <div class="alert alert-success rounded-4 mb-4">
+                            <i class="fas fa-check-circle me-2"></i><?= Yii::$app->session->getFlash('success') ?>
+                        </div>
+                    <?php endif; ?>
+
+                    <?php if (Yii::$app->session->hasFlash('error')): ?>
+                        <div class="alert alert-danger rounded-4 mb-4">
+                            <i class="fas fa-exclamation-circle me-2"></i><?= Yii::$app->session->getFlash('error') ?>
+                        </div>
+                    <?php endif; ?>
+
+                    <?php $form = ActiveForm::begin([
+                        'action' => Url::to(['contact']),
+                        'method' => 'post',
+                    ]); ?>
+
+                    <!-- Invisible Honeypot (Traps Spam Bots) -->
+                    <div class="nova-hp-field" aria-hidden="true">
+                        <?= $form->field($model, 'website')->textInput([
+                            'tabindex' => '-1',
+                            'autocomplete' => 'off',
+                            'placeholder' => 'Leave blank'
+                        ])->label(false) ?>
+                    </div>
+
+                    <!-- Signed Timing Token -->
+                    <?= Html::activeHiddenInput($model, 'form_token') ?>
+
+                    <div class="nova-form-row-2">
+                        <?= $form->field($model, 'name')->textInput([
+                            'placeholder' => 'Your Full Name *',
+                            'class' => 'form-control',
+                            'required' => true,
+                        ])->label(false) ?>
+
+                        <?= $form->field($model, 'phone')->textInput([
+                            'placeholder' => 'UAE Phone (+971 50 123 4567) *',
+                            'class' => 'form-control',
+                            'type' => 'tel',
+                            'required' => true,
+                            'title' => 'Enter a valid UAE mobile (e.g. +971 50 123 4567 or 050 123 4567) or UAE landline',
+                        ])->label(false) ?>
+                    </div>
+
+                    <?= $form->field($model, 'email')->textInput([
+                        'placeholder' => 'Business or Personal Email *',
+                        'type' => 'email',
+                        'class' => 'form-control',
+                        'required' => true,
+                    ])->label(false) ?>
+
+                    <div class="nova-form-row-2">
+                        <?= $form->field($model, 'service_type')->dropDownList(
+                            ContactForm::getServiceOptions(),
+                            ['prompt' => 'Select Required Service *', 'class' => 'form-select', 'required' => true]
+                        )->label(false) ?>
+
+                        <?= $form->field($model, 'project_type')->dropDownList(
+                            ContactForm::getProjectTypeOptions(),
+                            ['prompt' => 'Select Project Type *', 'class' => 'form-select', 'required' => true]
+                        )->label(false) ?>
+                    </div>
+
+                    <div class="nova-form-row-2">
+                        <?= $form->field($model, 'project_location')->dropDownList(
+                            ContactForm::getLocationOptions(),
+                            ['prompt' => 'Select Project Location *', 'class' => 'form-select', 'required' => true]
+                        )->label(false) ?>
+
+                        <?= $form->field($model, 'timeline')->dropDownList(
+                            ContactForm::getTimelineOptions(),
+                            ['prompt' => 'Estimated Timeline *', 'class' => 'form-select', 'required' => true]
+                        )->label(false) ?>
+                    </div>
+
+                    <?= $form->field($model, 'message')->textarea([
+                        'rows' => 2,
+                        'maxlength' => 300,
+                        'placeholder' => 'Optional: Brief project size or spec notes (no links allowed)',
+                        'class' => 'form-control',
+                    ])->label(false) ?>
+
+                    <!-- Quick Human Verification Box -->
+                    <div class="nova-human-check">
+                        <div class="nova-human-label">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Human Check: What is <strong><?= Html::encode($humanQuestion) ?></strong> ?</span>
+                        </div>
+                        <div class="nova-human-input">
+                            <?= $form->field($model, 'human_answer', ['options' => ['class' => 'mb-0']])->textInput([
+                                'placeholder' => 'Answer',
+                                'class' => 'form-control',
+                                'inputmode' => 'numeric',
+                                'autocomplete' => 'off',
+                                'required' => true,
+                            ])->label(false) ?>
+                        </div>
+                    </div>
+
+                    <div class="form-group mt-3 mb-0">
+                        <?= Html::submitButton('Send Verified Inquiry <i class="fas fa-paper-plane ms-2"></i>', [
+                            'class' => 'nova-pill-btn w-100',
+                            'style' => 'border: none; cursor: pointer;'
+                        ]) ?>
+                    </div>
+
+                    <?php ActiveForm::end(); ?>
+                </div>
             </div>
-        <?php endif; ?>
-
-        <?php $form = ActiveForm::begin([
-            'action' => Url::to(['contact']),
-            'method' => 'post',
-        ]); ?>
-
-        <?= $form->field($model, 'name')->textInput(['placeholder' => 'Your Name'])->label(false) ?>
-
-        <?= $form->field($model, 'email')->textInput(['placeholder' => 'Your Email', 'type' => 'email'])->label(false) ?>
-
-        <?= $form->field($model, 'phone')->textInput(['placeholder' => 'Your Phone Number'])->label(false) ?>
-
-        <?= $form->field($model, 'message')->textarea(['rows' => 5, 'placeholder' => 'Your Message'])->label(false) ?>
-
-        <div class="form-group">
-            <?= Html::submitButton('Send Message', ['class' => 'btn btn-primary']) ?>
         </div>
-
-        <?php ActiveForm::end(); ?>
-
-        <div class="contact-details">
-            <p><i class="fa-solid fa-envelope"></i> <strong>Email:</strong> <a href="mailto:sales@bestwayfc.com">sales@bestwayfc.com</a></p>
-            <p><i class="fa-solid fa-phone"></i> <strong>Phone:</strong> <a href="tel:+97165300340">+971 6530 0340</a></p>
-            <p><i class="fa-solid fa-location-dot"></i> <strong>Address:</strong> Za'abeel Street, Al Karama</p>
-        </div>
-    </div>
-</section>
-
+    </section>
+</main>

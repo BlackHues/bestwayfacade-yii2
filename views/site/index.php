@@ -60,7 +60,7 @@ $structuredData = [
         '@type' => 'ContactPoint',
         'telephone' => '+971-6530-0340',
         'contactType' => 'Customer Service',
-        'email' => 'bestwayfacadecompany@gmail.com',
+        'email' => 'sales@bestwayfc.com',
         'areaServed' => 'AE',
         'availableLanguage' => ['English', 'Arabic']
     ],
@@ -71,458 +71,402 @@ $structuredData = [
     ]
 ];
 
-$this->registerJs(
-    json_encode($structuredData, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT),
-    \yii\web\View::POS_HEAD,
-    'structured-data'
-);
-
-// Owl Carousel CSS and JS
+// Owl Carousel & AOS
 $this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css');
 $this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css');
 $this->registerJsFile('https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js', ['depends' => [yii\web\JqueryAsset::class]]);
 $this->registerJsFile('https://unpkg.com/aos@2.3.4/dist/aos.js', ['depends' => [yii\web\JqueryAsset::class]]);
 $this->registerCssFile('https://unpkg.com/aos@2.3.4/dist/aos.css');
-$this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css');
 
 $this->registerJs(<<<JS
-AOS.init();
+if (typeof AOS !== 'undefined') {
+    AOS.init({
+        duration: 750,
+        easing: 'ease-out-cubic',
+        once: true,
+        offset: 50
+    });
+}
 
 jQuery(document).ready(function($) {
-    var carousel = $('.hero-carousel');
-    
-    // Preload all images to prevent white gaps
-    carousel.find('img').each(function() {
-        var img = new Image();
-        img.src = $(this).attr('src');
-    });
-    
-    carousel.owlCarousel({
-        loop: true,
-        rewind: false,
-        autoplay: true,
-        autoplayTimeout: 4000,
-        autoplaySpeed: 500,
-        autoplayHoverPause: true,
-        items: 1,
-        nav: false,
-        dots: true,
-        animateOut: 'fadeOut',
-        animateIn: 'fadeIn',
-        smartSpeed: 500,
-        margin: 0,
-        lazyLoad: false,
-        fluidSpeed: false,
-        startPosition: 0
-    });
-    
-    // Ensure seamless loop - restart from beginning when reaching end
-    carousel.on('changed.owl.carousel', function(event) {
-        if (event.item.index === event.item.count - 1) {
-            setTimeout(function() {
-                carousel.trigger('to.owl.carousel', [0, 500]);
-            }, 4000);
-        }
-    });
+    var carousel = $('.nova-hero-carousel');
+    if (carousel.length && $.fn.owlCarousel) {
+        carousel.owlCarousel({
+            loop: true,
+            autoplay: true,
+            autoplayTimeout: 6500,
+            autoplaySpeed: 900,
+            autoplayHoverPause: false,
+            items: 1,
+            nav: false,
+            dots: true,
+            animateOut: 'fadeOut',
+            animateIn: 'fadeIn',
+            smartSpeed: 900,
+            margin: 0
+        });
+
+        carousel.on('translated.owl.carousel', function() {
+            carousel.find('video').each(function() {
+                if (this.paused) {
+                    this.play().catch(function() {});
+                }
+            });
+        });
+    }
+
+    // Animated counters when visible
+    var counters = document.querySelectorAll('[data-count-to]');
+    if ('IntersectionObserver' in window && counters.length) {
+        var obs = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (!entry.isIntersecting) return;
+                var el = entry.target;
+                var target = parseInt(el.getAttribute('data-count-to'), 10);
+                var suffix = el.getAttribute('data-count-suffix') || '';
+                var start = 0;
+                var duration = 1200;
+                var startTime = performance.now();
+                function step(now) {
+                    var progress = Math.min((now - startTime) / duration, 1);
+                    var eased = 1 - Math.pow(1 - progress, 3);
+                    el.textContent = Math.floor(start + (target - start) * eased) + suffix;
+                    if (progress < 1) requestAnimationFrame(step);
+                }
+                requestAnimationFrame(step);
+                obs.unobserve(el);
+            });
+        }, { threshold: 0.4 });
+        counters.forEach(function(el) { obs.observe(el); });
+    }
 });
 JS
 );
-
-$this->registerCss(<<<CSS
-/* Homepage Additional Sections */
-.services-section {
-    padding: 100px 0;
-    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
-}
-
-.services-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 40px;
-    margin-top: 60px;
-}
-
-.service-card {
-    background: white;
-    padding: 40px 30px;
-    border-radius: 16px;
-    box-shadow: 0 6px 30px rgba(0,0,0,0.08);
-    transition: all 0.4s ease;
-    text-align: center;
-    border-top: 4px solid #2A6C96;
-}
-
-.service-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 12px 40px rgba(42, 108, 150, 0.15);
-}
-
-.service-icon {
-    width: 80px;
-    height: 80px;
-    background: linear-gradient(135deg, #2A6C96, #4a9bd8);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 25px;
-    font-size: 2rem;
-    color: white;
-    transition: all 0.3s ease;
-}
-
-.service-card:hover .service-icon {
-    transform: scale(1.1) rotate(5deg);
-}
-
-.service-card h3 {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: #2A6C96;
-    margin-bottom: 15px;
-}
-
-.service-card p {
-    color: #666;
-    line-height: 1.8;
-    font-size: 1rem;
-}
-
-.stats-section {
-    padding: 80px 0;
-    background: linear-gradient(135deg, #2A6C96 0%, #244d6e 100%);
-    color: white;
-}
-
-.stats-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 40px;
-    text-align: center;
-}
-
-.stat-item h2 {
-    font-size: 3.5rem;
-    font-weight: 700;
-    margin-bottom: 10px;
-    color: white;
-}
-
-.stat-item p {
-    font-size: 1.1rem;
-    opacity: 0.9;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-.testimonials-section {
-    padding: 100px 0;
-    background: #f8f9fa;
-}
-
-.testimonial-card {
-    background: white;
-    padding: 40px;
-    border-radius: 16px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-    margin: 20px 0;
-    border-left: 5px solid #2A6C96;
-}
-
-.testimonial-text {
-    font-size: 1.1rem;
-    line-height: 1.8;
-    color: #555;
-    font-style: italic;
-    margin-bottom: 25px;
-}
-
-.testimonial-author {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-}
-
-.testimonial-author strong {
-    color: #2A6C96;
-    font-size: 1.1rem;
-}
-
-.cta-banner {
-    padding: 80px 0;
-    background: linear-gradient(135deg, #2A6C96 0%, #244d6e 50%, #4a9bd8 100%);
-    color: white;
-    text-align: center;
-}
-
-.cta-banner h2 {
-    font-size: 2.5rem;
-    font-weight: 700;
-    margin-bottom: 20px;
-}
-
-.cta-banner p {
-    font-size: 1.2rem;
-    margin-bottom: 30px;
-    opacity: 0.95;
-}
-
-.cta-banner .btn-cta {
-    display: inline-block;
-    background: white;
-    color: #2A6C96;
-    padding: 15px 40px;
-    border-radius: 50px;
-    text-decoration: none;
-    font-weight: 700;
-    font-size: 1.1rem;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-}
-
-.cta-banner .btn-cta:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
-}
-
-@media (max-width: 992px) {
-    .services-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 30px;
-    }
-}
-
-@media (max-width: 768px) {
-    .services-grid {
-        grid-template-columns: 1fr;
-        gap: 25px;
-    }
-    
-    .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 30px;
-    }
-    
-    .cta-banner h2 {
-        font-size: 2rem;
-    }
-}
-CSS
-);
-
 ?>
 
-<!-- HERO SLIDER -->
-<section class="hero">
-    <div class="hero-carousel owl-carousel">
-        <div class="carousel-item">
-            <?= Html::img($root . '/assets/slide/homepage-slide-01.webp', ['alt' => 'Bestway Facade - Aluminium and Glazing Solutions']) ?>
-            <div class="overlay-text">
-                <h2 class="animate__animated animate__fadeInDown">Build with Precision</h2>
-                <p class="animate__animated animate__fadeInUp animate__delay-1s">Advanced aluminium and glazing solutions engineered for the UAE skyline.</p>
-                <a href="<?= Url::to(['/our-products/index']) ?>" class="custom-button animate__animated animate__fadeInUp animate__delay-2s">Explore Products</a>
-            </div>
-        </div>
-        <div class="carousel-item">
-            <?= Html::img($root . '/assets/slide/homepage-slide-02.webp', ['alt' => 'Bestway Facade - Glass Facades']) ?>
-            <div class="overlay-text">
-                <h2 class="animate__animated animate__fadeInDown">Glass Facades That Inspire</h2>
-                <p class="animate__animated animate__fadeInUp animate__delay-1s">Where architecture meets innovation with modern design excellence.</p>
-                <a href="<?= Url::to(['/projects/index']) ?>" class="custom-button animate__animated animate__fadeInUp animate__delay-2s">Our Projects</a>
-            </div>
-        </div>
-        <div class="carousel-item">
-            <?= Html::img($root . '/assets/slide/homepage-slide-03.webp', ['alt' => 'Bestway Facade - Architectural Solutions']) ?>
-            <div class="overlay-text">
-                <h2 class="animate__animated animate__fadeInDown">Beyond Aesthetics</h2>
-                <p class="animate__animated animate__fadeInUp animate__delay-1s">Combining strength, sustainability, and sophistication in every structure.</p>
-                <a href="<?= Url::to(['/our-division/index']) ?>" class="custom-button animate__animated animate__fadeInUp animate__delay-2s">Our Divisions</a>
-            </div>
-        </div>
-        <div class="carousel-item">
-            <?= Html::img($root . '/assets/slide/homepage-slide-04.webp', ['alt' => 'Bestway Facade - Premium Cladding Solutions']) ?>
-            <div class="overlay-text">
-                <h2 class="animate__animated animate__fadeInDown">Premium Cladding Excellence</h2>
-                <p class="animate__animated animate__fadeInUp animate__delay-1s">Transform your building's exterior with our advanced cladding and facade systems.</p>
-                <a href="<?= Url::to(['/our-products/index']) ?>" class="custom-button animate__animated animate__fadeInUp animate__delay-2s">View Solutions</a>
-            </div>
-        </div>
-        <div class="carousel-item">
-            <?= Html::img($root . '/assets/slide/homepage-slide-05.webp', ['alt' => 'Bestway Facade - Innovative Design']) ?>
-            <div class="overlay-text">
-                <h2 class="animate__animated animate__fadeInDown">Innovation Meets Excellence</h2>
-                <p class="animate__animated animate__fadeInUp animate__delay-1s">Delivering cutting-edge facade solutions that redefine modern architecture.</p>
-                <a href="<?= Url::to(['/contactus/index']) ?>" class="custom-button animate__animated animate__fadeInUp animate__delay-2s">Get In Touch</a>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ABOUT US - Modern Card Design -->
-<section class="about-section animate__animated animate__fadeInUp">
-    <div class="about-content">
-        <div class="about-header">
-            <h1 class="animate__animated animate__fadeInUp">About Us</h1>
-            <div class="title-underline"></div>
-        </div>
-        <p>
-            <span>Bestway Facade CO. L.L.C</span> is a rapidly emerging company in the UAE market, 
-            specializing in high-quality aluminium, steel, glazing, and wooden fabrication. 
-            With a strong focus on excellence and innovation, we deliver premium architectural 
-            solutions designed to meet modern construction demands.
-        </p>
-        <p style="margin-top: 25px;">
-            Backed by <span>Bestway Group</span>, established in 2001, our expertise spans multiple 
-            sectors including metal fabrication, stainless steel works, and hospitality. 
-            We pride ourselves on contributing to the UAE's ever-evolving skyline through 
-            superior craftsmanship and service excellence.
-        </p>
-    </div>
-</section>
-
-<!-- Services Section -->
-<section class="services-section">
-    <div class="container">
-        <div class="text-center mb-5">
-            <span class="about-badge animate__animated animate__fadeInDown">Our Expertise</span>
-            <h2 class="animate__animated animate__fadeInUp" style="font-size: 2.5rem; font-weight: 700; color: #2A6C96; margin-top: 15px;">What We Offer</h2>
-            <p class="animate__animated animate__fadeInUp" style="font-size: 1.1rem; color: #666; max-width: 700px; margin: 20px auto;">Comprehensive facade solutions tailored to your architectural vision</p>
-        </div>
-        <div class="services-grid">
-            <div class="service-card animate__animated animate__fadeInUp" style="animation-delay: 0.1s;">
-                <div class="service-icon">
-                    <i class="fas fa-building"></i>
-                </div>
-                <h3>Curtainwall Systems</h3>
-                <p>High-performance aluminium glazed curtainwall systems including unitized, structural glazing, and capped systems for modern buildings.</p>
-            </div>
-            <div class="service-card animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
-                <div class="service-icon">
-                    <i class="fas fa-window-maximize"></i>
-                </div>
-                <h3>Doors & Windows</h3>
-                <p>Premium aluminium glazed doors and windows designed for durability, energy efficiency, and aesthetic appeal.</p>
-            </div>
-            <div class="service-card animate__animated animate__fadeInUp" style="animation-delay: 0.3s;">
-                <div class="service-icon">
-                    <i class="fas fa-layer-group"></i>
-                </div>
-                <h3>Cladding Works</h3>
-                <p>Aluminium composite panel cladding solutions that enhance building aesthetics while providing weather protection.</p>
-            </div>
-            <div class="service-card animate__animated animate__fadeInUp" style="animation-delay: 0.4s;">
-                <div class="service-icon">
-                    <i class="fas fa-glass-water"></i>
-                </div>
-                <h3>Glass Solutions</h3>
-                <p>Frameless glass partitions, handrails, balustrades, and spider glazing systems for contemporary spaces.</p>
-            </div>
-            <div class="service-card animate__animated animate__fadeInUp" style="animation-delay: 0.5s;">
-                <div class="service-icon">
-                    <i class="fas fa-sun"></i>
-                </div>
-                <h3>Skylights & Canopies</h3>
-                <p>Aluminium skylights and canopies that bring natural light into buildings while maintaining structural integrity.</p>
-            </div>
-            <div class="service-card animate__animated animate__fadeInUp" style="animation-delay: 0.6s;">
-                <div class="service-icon">
-                    <i class="fas fa-shield-alt"></i>
-                </div>
-                <h3>Specialized Works</h3>
-                <p>Fire-rated windows, soundproof systems, and custom fabrication for unique architectural requirements.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Stats Section -->
-<section class="stats-section">
-    <div class="container">
-        <div class="stats-grid">
-            <div class="stat-item animate__animated animate__fadeInUp" style="animation-delay: 0.1s;">
-                <h2>2024</h2>
-                <p>Established</p>
-            </div>
-            <div class="stat-item animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
-                <h2>2</h2>
-                <p>Projects Completed</p>
-            </div>
-            <div class="stat-item animate__animated animate__fadeInUp" style="animation-delay: 0.3s;">
-                <h2>50+</h2>
-                <p>Expert Team</p>
-            </div>
-            <div class="stat-item animate__animated animate__fadeInUp" style="animation-delay: 0.4s;">
-                <h2>2+</h2>
-                <p>Years of Excellence</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Why Choose Us Section -->
-<section class="testimonials-section">
-    <div class="container">
-        <div class="text-center mb-5">
-            <span class="about-badge animate__animated animate__fadeInDown">Why Choose Us</span>
-            <h2 class="animate__animated animate__fadeInUp" style="font-size: 2.5rem; font-weight: 700; color: #2A6C96; margin-top: 15px;">Our Competitive Edge</h2>
-        </div>
-        <div class="row">
-            <div class="col-md-4 mb-4">
-                <div class="testimonial-card animate__animated animate__fadeInLeft" style="animation-delay: 0.1s;">
-                    <div class="testimonial-text">
-                        "Bestway Facade delivers exceptional quality and precision in every project. Their attention to detail and commitment to excellence sets them apart in the industry."
-                    </div>
-                    <div class="testimonial-author">
-                        <i class="fas fa-quote-left fa-2x" style="color: #2A6C96; opacity: 0.3;"></i>
-                        <div>
-                            <strong>Quality First</strong>
-                            <p style="margin: 0; color: #666; font-size: 0.9rem;">Premium Materials & Craftsmanship</p>
+<main class="nova-homepage">
+    <!-- 1. ARCHITECTURAL CINEMATIC VIDEO & MOTION HERO SECTION -->
+    <section class="nova-hero">
+        <div class="nova-hero-carousel owl-carousel">
+            <!-- Slide 1: Live Architectural Video Hero -->
+            <div class="nova-hero-slide is-video-slide">
+                <video
+                    class="nova-hero-video"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="auto"
+                    poster="<?= Html::encode($root . '/assets/slide/homepage-slide-01.webp') ?>"
+                >
+                    <source src="<?= Html::encode($root . '/assets/video/slide-0.mp4') ?>" type="video/mp4">
+                </video>
+                <div class="nova-hero-mist"></div>
+                <div class="nova-container">
+                    <div class="nova-hero-content">
+                        <h1 class="nova-hero-title">
+                            In<span>nova</span>tive<br>Facades
+                        </h1>
+                        <p class="nova-hero-sub">
+                            Precision aluminium, architectural glazing, and custom cladding engineered for the UAE skyline.
+                        </p>
+                        <div class="nova-hero-cta-row">
+                            <a href="<?= Url::to(['/contactus/index']) ?>" class="nova-pill-btn">
+                                Get A Presentation <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <a href="<?= Url::to(['/our-products/index']) ?>" class="nova-pill-btn-outline">
+                                Explore Products
+                            </a>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="col-md-4 mb-4">
-                <div class="testimonial-card animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
-                    <div class="testimonial-text">
-                        "Their team understands the complexities of modern architecture and provides innovative solutions that combine aesthetics with functionality."
-                    </div>
-                    <div class="testimonial-author">
-                        <i class="fas fa-quote-left fa-2x" style="color: #2A6C96; opacity: 0.3;"></i>
-                        <div>
-                            <strong>Innovation</strong>
-                            <p style="margin: 0; color: #666; font-size: 0.9rem;">Cutting-Edge Technology</p>
+
+            <!-- Slide 2: Cinematic Ken Burns Motion -->
+            <div class="nova-hero-slide">
+                <?= Html::img($root . '/assets/slide/homepage-slide-02.webp', [
+                    'alt' => 'Bestway Facade - Structural Glass Curtainwalls',
+                    'class' => 'nova-hero-bg nova-ken-burns'
+                ]) ?>
+                <div class="nova-hero-mist"></div>
+                <div class="nova-container">
+                    <div class="nova-hero-content">
+                        <h1 class="nova-hero-title">
+                            Sculpted<br><span>Glass</span> Design
+                        </h1>
+                        <p class="nova-hero-sub">
+                            High-performance unitized curtainwalls and panoramic glazing built for lasting clarity.
+                        </p>
+                        <div class="nova-hero-cta-row">
+                            <a href="<?= Url::to(['/projects/index']) ?>" class="nova-pill-btn">
+                                View Projects <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <a href="<?= Url::to(['/contactus/index']) ?>" class="nova-pill-btn-outline">
+                                Contact Us
+                            </a>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="col-md-4 mb-4">
-                <div class="testimonial-card animate__animated animate__fadeInRight" style="animation-delay: 0.3s;">
-                    <div class="testimonial-text">
-                        "From design to installation, Bestway Facade ensures timely delivery and seamless project execution. A reliable partner for all facade needs."
-                    </div>
-                    <div class="testimonial-author">
-                        <i class="fas fa-quote-left fa-2x" style="color: #2A6C96; opacity: 0.3;"></i>
-                        <div>
-                            <strong>Reliability</strong>
-                            <p style="margin: 0; color: #666; font-size: 0.9rem;">On-Time Delivery</p>
+
+            <!-- Slide 3: Cinematic Ken Burns Motion -->
+            <div class="nova-hero-slide">
+                <?= Html::img($root . '/assets/slide/homepage-slide-03.webp', [
+                    'alt' => 'Bestway Facade - Premium Cladding and Envelope Systems',
+                    'class' => 'nova-hero-bg nova-ken-burns-alt'
+                ]) ?>
+                <div class="nova-hero-mist"></div>
+                <div class="nova-container">
+                    <div class="nova-hero-content">
+                        <h1 class="nova-hero-title">
+                            Beyond<br><span>Aesthetics</span>
+                        </h1>
+                        <p class="nova-hero-sub">
+                            Combining structural strength, thermal efficiency, and refined craftsmanship in every building envelope.
+                        </p>
+                        <div class="nova-hero-cta-row">
+                            <a href="<?= Url::to(['/our-division/index']) ?>" class="nova-pill-btn">
+                                Our Divisions <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <a href="<?= Url::to(['/aboutus/index']) ?>" class="nova-pill-btn-outline">
+                                About Bestway
+                            </a>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-</section>
 
-<!-- CTA Banner -->
-<section class="cta-banner">
-    <div class="container">
-        <h2 class="animate__animated animate__fadeInDown">Ready to Transform Your Building?</h2>
-        <p class="animate__animated animate__fadeInUp">Let's discuss your facade project and bring your architectural vision to life.</p>
-        <a href="<?= Url::to(['/contactus/index']) ?>" class="btn-cta animate__animated animate__pulse animate__infinite">
-            <i class="fas fa-arrow-right me-2"></i>Get Free Consultation
+        <!-- Subtle floating scroll cue -->
+        <a href="#nova-generation" class="nova-scroll-cue" aria-label="Scroll down">
+            <span>Scroll</span>
+            <i class="fas fa-chevron-down"></i>
         </a>
-    </div>
-</section>
+    </section>
+
+    <!-- 2. NEW GENERATION OF FACADES (3-PILLAR COLLAGE + 2x2 BENTO GRID) -->
+    <section class="nova-section nova-generation" id="nova-generation">
+        <div class="nova-container">
+            <div class="nova-split-grid">
+                <!-- Left: 3 Staggered Vertical Rounded Panels -->
+                <div class="nova-pillar-collage" data-aos="fade-up">
+                    <div class="nova-pillar nova-pillar-1">
+                        <?= Html::img($root . '/assets/slide/homepage-slide-02.webp', ['alt' => 'Architectural Glass Facade']) ?>
+                    </div>
+                    <div class="nova-pillar nova-pillar-2">
+                        <?= Html::img($root . '/assets/slide/homepage-slide-04.webp', ['alt' => 'Modern Aluminium Cladding']) ?>
+                    </div>
+                    <div class="nova-pillar nova-pillar-3">
+                        <?= Html::img($root . '/assets/slide/homepage-slide-05.webp', ['alt' => 'Contemporary Building Envelope']) ?>
+                    </div>
+                </div>
+
+                <!-- Right: Dual-Tone Heading + 2x2 Checkerboard Bento Cards -->
+                <div class="nova-generation-content" data-aos="fade-up" data-aos-delay="100">
+                    <h2 class="nova-heading">
+                        New <span>generation</span><br>of facades
+                    </h2>
+                    <p class="nova-lead">
+                        Bestway Facade Co. L.L.C delivers high-precision aluminium, steel, glazing, and cladding systems across the UAE. Backed by Bestway Group since 2001, we craft durable envelopes that unite architectural beauty with thermal performance.
+                    </p>
+
+                    <div class="nova-bento-2x2">
+                        <a href="<?= Url::to(['/our-products/index']) ?>" class="nova-bento-card is-blue" data-aos="zoom-in" data-aos-delay="120">
+                            <div class="nova-bento-icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <h3>Curtainwall Systems</h3>
+                            <p>Unitized, structural glazing, and capped aluminium systems for iconic towers.</p>
+                        </a>
+
+                        <a href="<?= Url::to(['/our-products/index']) ?>" class="nova-bento-card is-soft" data-aos="zoom-in" data-aos-delay="180">
+                            <div class="nova-bento-icon">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <h3>Sustainable Materials</h3>
+                            <p>Thermal-break profiles and eco-conscious glazing built to last for generations.</p>
+                        </a>
+
+                        <a href="<?= Url::to(['/our-products/index']) ?>" class="nova-bento-card is-soft" data-aos="zoom-in" data-aos-delay="240">
+                            <div class="nova-bento-icon">
+                                <i class="fas fa-border-all"></i>
+                            </div>
+                            <h3>Panoramic Glazing</h3>
+                            <p>Frameless partitions, skylights, balustrades, and spider glazing filled with natural light.</p>
+                        </a>
+
+                        <a href="<?= Url::to(['/our-products/index']) ?>" class="nova-bento-card is-blue" data-aos="zoom-in" data-aos-delay="300">
+                            <div class="nova-bento-icon">
+                                <i class="fas fa-layer-group"></i>
+                            </div>
+                            <h3>Precision Fabrication</h3>
+                            <p>ACP cladding, fire-rated windows, and bespoke architectural metalwork.</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. FROM VISION TO REALITY (PROCESS TIMELINE) -->
+    <section class="nova-section nova-process-section">
+        <div class="nova-container">
+            <div class="nova-section-header text-center" data-aos="fade-up">
+                <h2 class="nova-heading">
+                    From <span>Vision to</span> Reality
+                </h2>
+                <p class="nova-lead mx-auto">
+                    A disciplined end-to-end workflow from architectural concept to final facade handover.
+                </p>
+            </div>
+
+            <div class="nova-process-board" data-aos="fade-up" data-aos-delay="100">
+                <div class="nova-process-grid">
+                    <!-- Step 1 -->
+                    <div class="nova-step" data-aos="fade-up" data-aos-delay="80">
+                        <div class="nova-step-card">
+                            <span class="nova-step-num">01</span>
+                            <h4>Consultation</h4>
+                            <p>Site assessment, structural requirements, and facade concept alignment.</p>
+                        </div>
+                        <div class="nova-step-badge">
+                            <i class="fas fa-compass-drafting"></i>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 (Inverted like reference) -->
+                    <div class="nova-step is-flipped" data-aos="fade-up" data-aos-delay="140">
+                        <div class="nova-step-badge">
+                            <i class="fas fa-file-signature"></i>
+                        </div>
+                        <div class="nova-step-card">
+                            <span class="nova-step-num">02</span>
+                            <h4>Engineering</h4>
+                            <p>Shop drawings, thermal calculations, and material approvals.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="nova-step" data-aos="fade-up" data-aos-delay="200">
+                        <div class="nova-step-card">
+                            <span class="nova-step-num">03</span>
+                            <h4>Fabrication</h4>
+                            <p>Precision CNC cutting, assembly, and strict factory QA checks.</p>
+                        </div>
+                        <div class="nova-step-badge">
+                            <i class="fas fa-industry"></i>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 (Inverted) -->
+                    <div class="nova-step is-flipped" data-aos="fade-up" data-aos-delay="260">
+                        <div class="nova-step-badge">
+                            <i class="fas fa-hard-hat"></i>
+                        </div>
+                        <div class="nova-step-card">
+                            <span class="nova-step-num">04</span>
+                            <h4>Installation</h4>
+                            <p>Certified on-site erection under full safety and engineering supervision.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div class="nova-step" data-aos="fade-up" data-aos-delay="320">
+                        <div class="nova-step-card">
+                            <span class="nova-step-num">05</span>
+                            <h4>Delivery</h4>
+                            <p>Water/air performance testing, final inspection, and key handover.</p>
+                        </div>
+                        <div class="nova-step-badge">
+                            <i class="fas fa-check-double"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. GALLERY & IMPACT BENTO SHOWCASE (WITH AMBIENT VIDEO FEATURE CARD) -->
+    <section class="nova-section nova-gallery-section">
+        <div class="nova-container">
+            <div class="nova-gallery-layout">
+                <!-- Left Column: Metric Card + Thumbnail Mosaic + Gallery Wordmark -->
+                <div class="nova-gallery-left" data-aos="fade-up">
+                    <div class="nova-stat-card">
+                        <span class="nova-stat-dot"></span>
+                        <div class="nova-stat-row">
+                            <div class="nova-stat-block">
+                                <span class="nova-stat-figure" data-count-to="50" data-count-suffix="+">50+</span>
+                                <span class="nova-stat-label">Specialist engineers &amp; fabrication craftsmen</span>
+                            </div>
+                            <div class="nova-stat-divider"></div>
+                            <div class="nova-stat-block">
+                                <span class="nova-stat-figure" data-count-to="24" data-count-suffix="+">24+</span>
+                                <span class="nova-stat-label">Years of Bestway Group heritage in the UAE</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="nova-thumb-grid">
+                        <a href="<?= Url::to(['/projects/index']) ?>" class="nova-thumb">
+                            <?= Html::img($root . '/assets/projects/Nad-Al-Sheba-Gardens-Phase-10-TH1-GARDEN-01.jpg', ['alt' => 'Nad Al Sheba Gardens Facade Project']) ?>
+                        </a>
+                        <a href="<?= Url::to(['/projects/index']) ?>" class="nova-thumb">
+                            <?= Html::img($root . '/assets/projects/Sportz-by-Danube-Properties.jpg', ['alt' => 'Sportz by Danube Properties Project']) ?>
+                        </a>
+                        <a href="<?= Url::to(['/projects/index']) ?>" class="nova-thumb">
+                            <?= Html::img($root . '/assets/projects/main.jpg', ['alt' => 'Bestway Architectural Glazing']) ?>
+                        </a>
+                        <a href="<?= Url::to(['/projects/index']) ?>" class="nova-gallery-word-tile">
+                            <span>Gallery</span>
+                            <small>Explore all projects <i class="fas fa-arrow-right"></i></small>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Tall Featured Motion Showcase Card -->
+                <div class="nova-gallery-featured" data-aos="fade-up" data-aos-delay="120">
+                    <?= Html::img($root . '/assets/slide/homepage-slide-03.webp', [
+                        'alt' => 'Sculptural Architectural Facade by Bestway',
+                        'class' => 'nova-ken-burns'
+                    ]) ?>
+                    <div class="nova-featured-overlay">
+                        <p>
+                            Sculptural <span>architecture</span>,<br>
+                            panoramic views, and engineered<br>
+                            facades in one masterpiece.
+                        </p>
+                        <a href="<?= Url::to(['/projects/index']) ?>" class="nova-featured-link">
+                            View Portfolio <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. FULL-WIDTH ARCHITECTURAL CTA BANNER -->
+    <section class="nova-section nova-cta-section">
+        <div class="nova-container">
+            <div class="nova-cta-banner" data-aos="fade-up">
+                <?= Html::img($root . '/assets/slide/homepage-slide-01.webp', [
+                    'alt' => 'Bestway Facade Architectural Consultation',
+                    'class' => 'nova-cta-bg nova-ken-burns-alt'
+                ]) ?>
+                <div class="nova-cta-gradient"></div>
+                <div class="nova-cta-content">
+                    <h2>See Your Project<br>Come To Life</h2>
+                    <p>
+                        Your landmark facade is just a conversation away. Whether commercial towers, luxury villas, or custom glazing, our team delivers unmatched precision, quality, and architectural style.
+                    </p>
+                    <a href="<?= Url::to(['/contactus/index']) ?>" class="nova-cta-btn">
+                        Get Free Consultation <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
 
 <script type="application/ld+json">
 <?= json_encode($structuredData, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) ?>

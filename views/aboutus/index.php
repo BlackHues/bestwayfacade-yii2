@@ -34,11 +34,8 @@ $this->registerMetaTag(['name' => 'twitter:image', 'content' => $pageImage]);
 // Canonical
 $this->registerLinkTag(['rel' => 'canonical', 'href' => $pageUrl]);
 
-$this->registerCssFile('styles/aboutus.css', ['depends' => [app\assets\AppAsset::class]]);
-$this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css');
-$this->registerCssFile('https://unpkg.com/aos@2.3.1/dist/aos.css');
-$this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css');
-$this->registerJsFile('https://unpkg.com/aos@2.3.1/dist/aos.js', ['depends' => [yii\web\JqueryAsset::class]]);
+$this->registerCssFile('https://unpkg.com/aos@2.3.4/dist/aos.css');
+$this->registerJsFile('https://unpkg.com/aos@2.3.4/dist/aos.js', ['depends' => [yii\web\JqueryAsset::class]]);
 
 $partners = [
     "GEX_logo.png", "testlogo.png", "hm-logo.png", "aluk.webp", "logo.webp", "elite.png",
@@ -47,149 +44,260 @@ $partners = [
 ];
 
 $this->registerJs(<<<JS
-AOS.init({
-    duration: 800,
-    once: true
-});
+if (typeof AOS !== 'undefined') {
+    AOS.init({ duration: 750, easing: 'ease-out-cubic', once: true, offset: 50 });
+}
 JS
 );
 ?>
 
-<!-- Hero Banner Section -->
-<section class="hero-banner">
-    <div class="hero-content">
-        <h1 class="animate__animated animate__fadeInDown">About Us</h1>
-        <p class="animate__animated animate__fadeInUp animate__delay-1s">Redefining Spaces with <strong>Years of Mastery</strong> in Facade Design!</p>
-    </div>
-</section>
-
-<!-- UAE Support Section -->
-<section class="uae-support-section">
-    <div class="container">
-        <div class="uae-support-text animate__animated animate__fadeInUp">
-            <p>
-                We thank the UAE government for its continuous support and for providing various new developments in the real estate sector, creating immense opportunities for the facade industry. The UAE continues to inspire the architectural world with its wonders, becoming an 
-                <strong>"encyclopedia of the facade industry."</strong>
-            </p>
-        </div>
-    </div>
-</section>
-
-<!-- Image Gallery Section - Simple Column Display -->
-<section class="image-gallery-section">
-    <div class="container-fluid p-0">
-        <div class="row g-0">
-            <div class="col-lg-6">
-                <?= Html::img($root . '/assets/background-images/top-aluminium-company.webp', ['alt' => 'Bestway Facade - Top Aluminium Company', 'class' => 'gallery-image-simple w-100']) ?>
-            </div>
-            <div class="col-lg-6">
-                <?= Html::img($root . '/assets/background-images/top-glass-company.webp', ['alt' => 'Bestway Facade - Top Glass Company', 'class' => 'gallery-image-simple w-100']) ?>
+<main class="nova-page">
+    <!-- 1. ARCHITECTURAL MIST HERO -->
+    <section class="nova-page-hero">
+        <?= Html::img($root . '/assets/slide/homepage-slide-02.webp', [
+            'alt' => 'About Bestway Facade Co. LLC',
+            'class' => 'nova-page-hero-bg nova-ken-burns'
+        ]) ?>
+        <div class="nova-page-hero-mist"></div>
+        <div class="nova-container">
+            <div class="nova-page-hero-content">
+                <h1 class="nova-page-title">About <span>Bestway</span></h1>
+                <p class="nova-page-lead">
+                    Redefining architectural spaces across the UAE with years of mastery in aluminium, steel, glazing, and precision facade engineering.
+                </p>
+                <div class="nova-hero-cta-row">
+                    <a href="<?= Url::to(['/projects/index']) ?>" class="nova-pill-btn">
+                        Explore Projects <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="<?= Url::to(['/contactus/index']) ?>" class="nova-pill-btn-outline">
+                        Contact Us
+                    </a>
+                </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- Philosophy Section -->
-<section class="about-philosophy-section">
-    <div class="container">
-        <div class="philosophy-content animate__animated animate__fadeInUp" data-aos="fade-up" data-aos-duration="800">
-            <div class="section-badge">Our Foundation</div>
-            <h1 class="section-title">Company Philosophy</h1>
-            <p class="section-text">Bestway Facade Co. L.L.C recognizes and emphasizes our core values of Innovation, Quality & Excellence. We build trust and long-lasting relationships with our clients through an experienced and well-trained workforce.</p>
+    <!-- 2. UAE ARCHITECTURAL HERITAGE QUOTE -->
+    <section class="nova-section" style="padding-bottom: 36px;">
+        <div class="nova-container">
+            <div class="nova-quote-card" data-aos="fade-up">
+                <p>
+                    We thank the UAE government for its continuous support and visionary real estate developments, creating remarkable opportunities for the facade industry. The UAE continues to inspire the architectural world with its wonders, becoming an <strong>&ldquo;encyclopedia of the facade industry.&rdquo;</strong>
+                </p>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- Mission, Vision, Values Section - Modern Cards -->
-<section class="mvp-section">
-    <div class="container">
-        <div class="row g-4">
-            <!-- Mission Card -->
-            <div class="col-lg-4 col-md-6">
-                <div class="mvp-card mission-card animate__animated animate__fadeInUp" data-aos="fade-up" data-aos-delay="100">
-                    <div class="card-icon-wrapper">
-                        <div class="card-icon mission-icon">
-                            <i class="fas fa-bullseye"></i>
-                        </div>
-                        <div class="icon-ring"></div>
-                    </div>
-                    <h2 class="card-title">Our Mission</h2>
-                    <p class="card-description">To exceed our customers' expectations by delivering high-quality Aluminium, Metal, Wood & Glazing Systems with professionalism and commitment.</p>
-                    <div class="card-decoration"></div>
+    <!-- 3. MAJOR MACHINERIES (FULL UNCROPPED SHOWCASE) & AMBIENT VIDEO -->
+    <section class="nova-section" style="padding-top: 24px; padding-bottom: 48px;">
+        <div class="nova-container">
+            <!-- Major Machineries Full Showcase -->
+            <div class="nova-machinery-showcase" data-aos="fade-up">
+                <div class="nova-section-header text-center mb-4">
+                    <h2 class="nova-heading">Major <span>Machineries</span></h2>
+                    <p class="nova-lead mx-auto">Equipped with precision European and industrial aluminium &amp; glazing fabrication machinery at our Sharjah facility.</p>
+                </div>
+
+                <div class="nova-machinery-frame">
+                    <?= Html::img($root . '/assets/background-images/top-aluminium-company.webp', [
+                        'alt' => 'Bestway Facade Major Machineries - CNC Double-Head Cutting, Manual Cutting, Milling, and Crimping Machines',
+                        'class' => 'nova-machinery-img'
+                    ]) ?>
+                </div>
+
+                <div class="nova-machinery-tags">
+                    <div class="nova-machine-pill"><i class="fas fa-cogs"></i> CNC Double-Head Cutting</div>
+                    <div class="nova-machine-pill"><i class="fas fa-cut"></i> Manual Cutting Machine</div>
+                    <div class="nova-machine-pill"><i class="fas fa-tools"></i> Precision Milling Machine</div>
+                    <div class="nova-machine-pill"><i class="fas fa-compress-arrows-alt"></i> Hydraulic Crimping Machine</div>
                 </div>
             </div>
 
-            <!-- Vision Card -->
-            <div class="col-lg-4 col-md-6">
-                <div class="mvp-card vision-card animate__animated animate__fadeInUp" data-aos="fade-up" data-aos-delay="200">
-                    <div class="card-icon-wrapper">
-                        <div class="card-icon vision-icon">
-                            <i class="fas fa-eye"></i>
+            <!-- Recreated Interactive Architectural Organization Chart -->
+            <div class="nova-org-section mt-5" data-aos="fade-up" data-aos-delay="80">
+                <div class="nova-section-header text-center mb-4">
+                    <h2 class="nova-heading">Organization <span>Chart</span></h2>
+                    <p class="nova-lead mx-auto">A disciplined leadership and engineering hierarchy ensuring seamless execution from estimation to site handover.</p>
+                </div>
+
+                <div class="nova-org-tree">
+                    <!-- Tier 1: Executive -->
+                    <div class="nova-org-tier">
+                        <div class="nova-org-node is-exec">
+                            <i class="fas fa-crown"></i>
+                            <span>Board of Directors / CEO</span>
                         </div>
-                        <div class="icon-ring"></div>
                     </div>
-                    <h2 class="card-title">Our Vision</h2>
-                    <p class="card-description">To be a top provider of Aluminium Glazed Metal & Wooden products in the region, known for quality and timely deliveries through stringent quality control.</p>
-                    <div class="card-decoration"></div>
+                    <div class="nova-org-connector-v"></div>
+
+                    <!-- Tier 2: Senior Leadership -->
+                    <div class="nova-org-tier nova-org-tier-2">
+                        <div class="nova-org-branch">
+                            <div class="nova-org-node is-lead">General Manager</div>
+                            <div class="nova-org-connector-v is-short"></div>
+                            <div class="nova-org-node is-sublead">Operations Manager</div>
+                        </div>
+                        <div class="nova-org-branch">
+                            <div class="nova-org-node is-lead">Finance Manager</div>
+                            <div class="nova-org-connector-v is-short"></div>
+                            <div class="nova-org-node is-sublead">Accountant</div>
+                        </div>
+                    </div>
+                    <div class="nova-org-connector-v"></div>
+
+                    <!-- Tier 3: 5 Core Departments -->
+                    <div class="nova-org-depts">
+                        <div class="nova-org-dept">
+                            <div class="nova-org-dept-head"><i class="fas fa-drafting-compass"></i> Pre-Engineering</div>
+                            <ul>
+                                <li>Sales Engineer</li>
+                                <li>Estimation Engineer</li>
+                                <li>Technical Engineer</li>
+                                <li>Design Engineer</li>
+                            </ul>
+                        </div>
+
+                        <div class="nova-org-dept">
+                            <div class="nova-org-dept-head"><i class="fas fa-boxes"></i> Procurement</div>
+                            <ul>
+                                <li>Purchaser</li>
+                                <li>Store Keeper</li>
+                            </ul>
+                        </div>
+
+                        <div class="nova-org-dept">
+                            <div class="nova-org-dept-head"><i class="fas fa-users-cog"></i> Administration</div>
+                            <ul>
+                                <li>Human Resource Manager</li>
+                            </ul>
+                        </div>
+
+                        <div class="nova-org-dept">
+                            <div class="nova-org-dept-head"><i class="fas fa-industry"></i> Production</div>
+                            <ul>
+                                <li>Factory Manager</li>
+                                <li>Supervisor</li>
+                                <li>Fabrication Workers</li>
+                            </ul>
+                        </div>
+
+                        <div class="nova-org-dept">
+                            <div class="nova-org-dept-head"><i class="fas fa-hard-hat"></i> Project</div>
+                            <ul>
+                                <li>Project Manager</li>
+                                <li>Site Engineer</li>
+                                <li>Site Foreman</li>
+                                <li>Site Workers</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Cross-Department Quality & Safety Bar -->
+                    <div class="nova-org-crossbar">
+                        <div class="nova-org-cross-pill">
+                            <i class="fas fa-shield-alt"></i>
+                            <span><strong>HSE</strong> — Health, Safety &amp; Environment</span>
+                        </div>
+                        <div class="nova-org-cross-pill">
+                            <i class="fas fa-check-double"></i>
+                            <span><strong>QA / QC</strong> — Quality Assurance &amp; Control</span>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Core Values Card -->
-            <div class="col-lg-4 col-md-6">
-                <div class="mvp-card values-card animate__animated animate__fadeInUp" data-aos="fade-up" data-aos-delay="300">
-                    <div class="card-icon-wrapper">
-                        <div class="card-icon values-icon">
-                            <i class="fas fa-star"></i>
-                        </div>
-                        <div class="icon-ring"></div>
-                    </div>
-                    <h2 class="card-title">Core Values</h2>
-                    <ul class="values-list">
-                        <li>
-                            <i class="fas fa-check-circle"></i>
-                            <span>Deliver the best quality</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-check-circle"></i>
-                            <span>Complete projects on time</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-check-circle"></i>
-                            <span>Continuous improvement with safety & eco-consciousness</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-check-circle"></i>
-                            <span>Prioritize customer satisfaction</span>
-                        </li>
+            <!-- Ambient Video Highlight Card -->
+            <div class="nova-video-card mt-5" data-aos="fade-up" data-aos-delay="120">
+                <video autoplay muted loop playsinline preload="metadata" poster="<?= Html::encode($root . '/assets/slide/homepage-slide-01.webp') ?>">
+                    <source src="<?= Html::encode($root . '/assets/video/slide-0.mp4') ?>" type="video/mp4">
+                </video>
+                <div class="nova-video-card-overlay">
+                    <h3>Innovation, Quality &amp; Architectural Precision</h3>
+                    <p>Backed by Bestway Group since 2001, our engineering and fabrication teams deliver enduring building envelopes for landmark commercial and residential developments.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. PHILOSOPHY + MISSION / VISION / VALUES -->
+    <section class="nova-section">
+        <div class="nova-container">
+            <div class="nova-section-header text-center" data-aos="fade-up">
+                <h2 class="nova-heading">Company <span>Philosophy</span></h2>
+                <p class="nova-lead mx-auto">
+                    Bestway Facade Co. L.L.C emphasizes Innovation, Quality &amp; Excellence — building lasting trust with clients through an experienced, dedicated workforce.
+                </p>
+            </div>
+
+            <div class="nova-mvp-grid">
+                <div class="nova-mvp-card is-soft" data-aos="fade-up" data-aos-delay="80">
+                    <div class="nova-mvp-icon"><i class="fas fa-bullseye"></i></div>
+                    <h3>Our Mission</h3>
+                    <p>To exceed our customers' expectations by delivering high-quality Aluminium, Metal, Wood &amp; Glazing Systems with professionalism and commitment.</p>
+                </div>
+
+                <div class="nova-mvp-card is-blue" data-aos="fade-up" data-aos-delay="160">
+                    <div class="nova-mvp-icon"><i class="fas fa-eye"></i></div>
+                    <h3>Our Vision</h3>
+                    <p>To be a top provider of Aluminium Glazed, Metal &amp; Wooden architectural systems in the region, known for quality and timely deliveries through stringent quality control.</p>
+                </div>
+
+                <div class="nova-mvp-card is-soft" data-aos="fade-up" data-aos-delay="240">
+                    <div class="nova-mvp-icon"><i class="fas fa-star"></i></div>
+                    <h3>Core Values</h3>
+                    <ul class="nova-values-list">
+                        <li><i class="fas fa-check-circle"></i><span>Deliver the highest structural and visual quality</span></li>
+                        <li><i class="fas fa-check-circle"></i><span>Complete every project safely and on schedule</span></li>
+                        <li><i class="fas fa-check-circle"></i><span>Continuous improvement with eco-conscious systems</span></li>
+                        <li><i class="fas fa-check-circle"></i><span>Prioritize long-term customer satisfaction</span></li>
                     </ul>
-                    <div class="card-decoration"></div>
                 </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- Partners Section - Infinite Slider -->
-<section class="partners-section">
-    <div class="container">
-        <div class="partners-header animate__animated animate__fadeInDown">
-            <h2 class="partners-title">Our Trusted Partners</h2>
-            <p class="partners-subtitle">Collaborating with industry leaders worldwide</p>
-        </div>
-    </div>
-    <div class="partners-slider-wrapper">
-        <div class="partners-slider-track" id="partnersSlider">
-            <?php 
-            // Duplicate partners for seamless loop
-            $duplicatedPartners = array_merge($partners, $partners, $partners);
-            foreach ($duplicatedPartners as $partner): 
-            ?>
-                <div class="partner-item">
-                    <div class="partner-logo-wrapper">
-                        <?= Html::img($root . '/assets/partners/' . $partner, ['class' => 'partner-logo', 'alt' => str_replace(['.png', '.webp', '.jpg', '.jpeg'], '', $partner) . ' Partner']) ?>
-                    </div>
+    <!-- 5. INFINITE PARTNER MARQUEE -->
+    <section class="nova-section" style="padding-top: 24px;">
+        <div class="nova-container">
+            <div class="nova-section-header text-center" data-aos="fade-up">
+                <h2 class="nova-heading">Our Trusted <span>Partners</span></h2>
+                <p class="nova-lead mx-auto">Collaborating with world-leading European and international architectural system suppliers.</p>
+            </div>
+
+            <div class="nova-marquee-shell" data-aos="fade-up">
+                <div class="nova-marquee-track">
+                    <?php
+                    $marqueePartners = array_merge($partners, $partners);
+                    foreach ($marqueePartners as $partner):
+                    ?>
+                        <div class="nova-partner-pill">
+                            <?= Html::img($root . '/assets/partners/' . $partner, [
+                                'alt' => str_replace(['.png', '.webp', '.jpg', '.jpeg'], '', $partner) . ' Partner'
+                            ]) ?>
+                        </div>
+                    <?php endforeach; ?>
                 </div>
-            <?php endforeach; ?>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
+
+    <!-- 6. CTA BANNER -->
+    <section class="nova-section nova-cta-section">
+        <div class="nova-container">
+            <div class="nova-cta-banner" data-aos="fade-up">
+                <?= Html::img($root . '/assets/slide/homepage-slide-01.webp', [
+                    'alt' => 'Consult with Bestway Facade',
+                    'class' => 'nova-cta-bg nova-ken-burns-alt'
+                ]) ?>
+                <div class="nova-cta-gradient"></div>
+                <div class="nova-cta-content">
+                    <h2>Build Your Next<br>Landmark With Us</h2>
+                    <p>Speak with our facade engineers for bespoke curtainwall, glazing, and cladding solutions tailored to your architectural vision.</p>
+                    <a href="<?= Url::to(['/contactus/index']) ?>" class="nova-cta-btn">
+                        Get Free Consultation <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>

@@ -34,9 +34,8 @@ $this->registerMetaTag(['name' => 'twitter:image', 'content' => $pageImage]);
 // Canonical
 $this->registerLinkTag(['rel' => 'canonical', 'href' => $pageUrl]);
 
-$this->registerCssFile('styles/our-products.css', ['depends' => [app\assets\AppAsset::class]]);
-$this->registerCssFile('https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css');
-$this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css');
+$this->registerCssFile('https://unpkg.com/aos@2.3.4/dist/aos.css');
+$this->registerJsFile('https://unpkg.com/aos@2.3.4/dist/aos.js', ['depends' => [yii\web\JqueryAsset::class]]);
 
 // Collect all unique categories
 $allCategories = [];
@@ -53,19 +52,18 @@ if (!empty($productsByCategory)) {
     }
 }
 
-// Fallback categories
 $fallbackCategories = [
-    "Aluminium Glazed Curtainwall Systems" => ["slug" => "curtainwall", "subcategories" => []],
-    "Aluminium Glazed Doors & Windows" => ["slug" => "doors-windows", "subcategories" => []],
-    "Aluminium Decorative Box & Louvers" => ["slug" => "louvers", "subcategories" => []],
-    "Aluminium Skylights & Canopies" => ["slug" => "skylights", "subcategories" => []],
-    "Glass Handrails & Balustrades" => ["slug" => "handrails", "subcategories" => []],
-    "Frameless Glass Partitions" => ["slug" => "glass-partitions", "subcategories" => []],
-    "Aluminium Kitchen Cabinets" => ["slug" => "kitchen-cabinets", "subcategories" => []],
-    "Fire-rated & Soundproof Windows" => ["slug" => "fire-rated", "subcategories" => []],
-    "Spider Glazing System" => ["slug" => "spider-glazing", "subcategories" => []],
-    "Wooden Decorative Panels" => ["slug" => "wood-panels", "subcategories" => []],
-    "Aluminium Composite Panel Cladding" => ["slug" => "aluminium-composite", "subcategories" => []],
+    "Aluminium Glazed Curtainwall Systems" => ["slug" => "curtainwall"],
+    "Aluminium Glazed Doors & Windows" => ["slug" => "doors-windows"],
+    "Aluminium Decorative Box & Louvers" => ["slug" => "louvers"],
+    "Aluminium Skylights & Canopies" => ["slug" => "skylights"],
+    "Glass Handrails & Balustrades" => ["slug" => "handrails"],
+    "Frameless Glass Partitions" => ["slug" => "glass-partitions"],
+    "Aluminium Kitchen Cabinets" => ["slug" => "kitchen-cabinets"],
+    "Fire-rated & Soundproof Windows" => ["slug" => "fire-rated"],
+    "Spider Glazing System" => ["slug" => "spider-glazing"],
+    "Wooden Decorative Panels" => ["slug" => "wood-panels"],
+    "Aluminium Composite Panel Cladding" => ["slug" => "aluminium-composite"],
 ];
 
 if (empty($allCategories) && !empty($fallbackCategories)) {
@@ -86,486 +84,159 @@ $categoryImages = [
     "Aluminium Composite Panel Cladding" => $root . "/assets/our-products/ACP - Aluminium Composite Panel Cladding Works/ACP Canopy Cladding.jpg"
 ];
 
-// Get selected category from URL
 $selectedCategory = Yii::$app->request->get('category', '');
 
-// Filter products by category if selected
 $displayProducts = $allProducts;
 if (!empty($selectedCategory) && !empty($productsByCategory)) {
     if (isset($productsByCategory[$selectedCategory])) {
         $displayProducts = $productsByCategory[$selectedCategory];
     }
 }
-
-$this->registerCss(<<<CSS
-.products-page-wrapper {
-    margin-top: 110px;
-    padding: 40px 0;
-    background: #f8f9fa;
-    min-height: calc(100vh - 110px);
-}
-
-.filter-sidebar {
-    background: white;
-    border-radius: 12px;
-    padding: 30px 25px;
-    box-shadow: 0 2px 15px rgba(0,0,0,0.08);
-    margin-bottom: 30px;
-    height: fit-content;
-    position: sticky;
-    top: 130px;
-}
-
-.filter-section {
-    margin-bottom: 35px;
-    padding-bottom: 25px;
-    border-bottom: 1px solid #e9ecef;
-}
-
-.filter-section:last-child {
-    border-bottom: none;
-    margin-bottom: 0;
-    padding-bottom: 0;
-}
-
-.filter-section h4 {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: #2A6C96;
-    margin-bottom: 20px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.filter-item {
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-}
-
-.filter-item input[type="radio"] {
-    width: 18px;
-    height: 18px;
-    margin-right: 12px;
-    cursor: pointer;
-    accent-color: #2A6C96;
-}
-
-.filter-item input[type="radio"]:checked + label {
-    color: #2A6C96;
-    font-weight: 600;
-}
-
-.filter-item label {
-    margin: 0;
-    cursor: pointer;
-    font-size: 0.95rem;
-    color: #495057;
-    font-weight: 400;
-}
-
-.filter-item label:hover {
-    color: #2A6C96;
-}
-
-.price-range {
-    margin-top: 15px;
-}
-
-.price-range input[type="range"] {
-    width: 100%;
-    height: 6px;
-    border-radius: 3px;
-    background: #e9ecef;
-    outline: none;
-    accent-color: #2A6C96;
-}
-
-.price-display {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 10px;
-    font-size: 0.9rem;
-    color: #2A6C96;
-    font-weight: 600;
-}
-
-.products-grid-section {
-    padding-left: 30px;
-}
-
-.products-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 30px;
-    padding-bottom: 20px;
-    border-bottom: 2px solid #e9ecef;
-}
-
-.products-header h2 {
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: #2A6C96;
-    margin: 0;
-}
-
-.products-count {
-    color: #6c757d;
-    font-size: 1rem;
-}
-
-.product-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 25px;
-}
-
-.product-card {
-    background: white;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-    transition: all 0.3s ease;
-    border: none;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-}
-
-.product-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
-}
-
-.product-image-wrapper {
-    position: relative;
-    width: 100%;
-    height: 250px;
-    overflow: hidden;
-    background: #f8f9fa;
-}
-
-.product-image-wrapper img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s ease;
-}
-
-.product-card:hover .product-image-wrapper img {
-    transform: scale(1.1);
-}
-
-.product-badge {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    background: #2A6C96;
-    color: white;
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    z-index: 2;
-}
-
-.product-card-body {
-    padding: 20px;
-    flex-grow: 1;
-    display: flex;
-    flex-direction: column;
-}
-
-.product-category {
-    font-size: 0.8rem;
-    color: #6c757d;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-bottom: 8px;
-    font-weight: 600;
-}
-
-.product-name {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: #222;
-    margin-bottom: 12px;
-    line-height: 1.4;
-}
-
-.product-rating {
-    display: flex;
-    align-items: center;
-    margin-bottom: 15px;
-}
-
-.product-rating i {
-    color: #ffc107;
-    font-size: 0.9rem;
-    margin-right: 2px;
-}
-
-.product-rating span {
-    font-size: 0.85rem;
-    color: #6c757d;
-    margin-left: 8px;
-}
-
-.product-footer {
-    margin-top: auto;
-    padding-top: 15px;
-}
-
-.product-price {
-    font-size: 1.3rem;
-    font-weight: 700;
-    color: #2A6C96;
-    margin-bottom: 10px;
-}
-
-.product-original-price {
-    font-size: 0.9rem;
-    color: #6c757d;
-    text-decoration: line-through;
-    margin-left: 8px;
-}
-
-.btn-know-more {
-    width: 100%;
-    background: transparent;
-    border: 2px solid #2A6C96;
-    color: #2A6C96;
-    padding: 10px 20px;
-    border-radius: 8px;
-    font-weight: 600;
-    font-size: 0.95rem;
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-    margin-top: 10px;
-}
-
-.btn-know-more::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(135deg, #2A6C96, #4a9bd8);
-    transition: left 0.3s ease;
-    z-index: 0;
-}
-
-.btn-know-more span {
-    position: relative;
-    z-index: 1;
-}
-
-.btn-know-more:hover {
-    color: white;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(42, 108, 150, 0.3);
-}
-
-.btn-know-more:hover::before {
-    left: 0;
-}
-
-@media (max-width: 992px) {
-    .products-grid-section {
-        padding-left: 0;
-        margin-top: 30px;
-    }
-    
-    .filter-sidebar {
-        position: static;
-        margin-bottom: 30px;
-    }
-    
-    .product-grid {
-        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-        gap: 20px;
-    }
-}
-
-@media (max-width: 768px) {
-    .products-page-wrapper {
-        padding: 20px 0;
-    }
-    
-    .products-header {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-    
-    .products-count {
-        margin-top: 10px;
-    }
-    
-    .product-grid {
-        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-        gap: 15px;
-    }
-}
-CSS
-);
-
 ?>
 
-<!-- Hero Banner -->
-<section class="hero-banner">
-    <div class="hero-content">
-        <h1 class="animate__animated animate__fadeInDown">Our Products</h1>
-        <p class="animate__animated animate__fadeInUp animate__delay-1s">Premium Aluminium & Glass Solutions for Modern Architecture</p>
-    </div>
-</section>
+<main class="nova-page">
+    <!-- 1. ARCHITECTURAL MIST HERO -->
+    <section class="nova-page-hero">
+        <?= Html::img($root . '/assets/slide/homepage-slide-04.webp', [
+            'alt' => 'Bestway Facade Products',
+            'class' => 'nova-page-hero-bg nova-ken-burns'
+        ]) ?>
+        <div class="nova-page-hero-mist"></div>
+        <div class="nova-container">
+            <div class="nova-page-hero-content">
+                <h1 class="nova-page-title">Our <span>Products</span></h1>
+                <p class="nova-page-lead">
+                    Engineered aluminium curtainwalls, glazing systems, cladding, skylights, and bespoke architectural solutions crafted for modern spaces.
+                </p>
+            </div>
+        </div>
+    </section>
 
-<div class="products-page-wrapper">
-    <div class="container">
-        <div class="row">
-            <!-- Filter Sidebar -->
-            <div class="col-lg-3">
-                <div class="filter-sidebar">
-                    <h3 style="font-size: 1.3rem; font-weight: 700; color: #2A6C96; margin-bottom: 25px; text-transform: uppercase;">
-                        <i class="fas fa-filter me-2"></i>Categories
-                    </h3>
-                    
-                    <!-- Product Categories -->
-                    <div class="filter-section">
-                        <h4>Product Categories</h4>
-                        <div class="filter-item">
-                            <input type="radio" id="cat-all" name="category" value="" <?= empty($selectedCategory) ? 'checked' : '' ?> onchange="filterProducts()">
-                            <label for="cat-all"><strong>All Products</strong></label>
-                        </div>
+    <!-- 2. PRODUCTS CATALOG -->
+    <section class="nova-section">
+        <div class="nova-container">
+            <div class="nova-products-layout">
+                <!-- Left Sticky Filter Panel -->
+                <aside class="nova-filter-panel" data-aos="fade-up">
+                    <h3><i class="fas fa-sliders-h"></i> Categories</h3>
+                    <div class="nova-filter-list">
+                        <label class="nova-filter-option <?= empty($selectedCategory) ? 'is-active' : '' ?>">
+                            <input type="radio" name="category" value="" <?= empty($selectedCategory) ? 'checked' : '' ?> onchange="filterProducts()">
+                            <span>All Products</span>
+                        </label>
                         <?php foreach ($allCategories as $category): ?>
-                            <div class="filter-item">
-                                <input type="radio" id="cat-<?= md5($category) ?>" name="category" value="<?= Html::encode($category) ?>" <?= $selectedCategory === $category ? 'checked' : '' ?> onchange="filterProducts()">
-                                <label for="cat-<?= md5($category) ?>"><?= Html::encode($category) ?></label>
-                            </div>
+                            <label class="nova-filter-option <?= $selectedCategory === $category ? 'is-active' : '' ?>">
+                                <input type="radio" name="category" value="<?= Html::encode($category) ?>" <?= $selectedCategory === $category ? 'checked' : '' ?> onchange="filterProducts()">
+                                <span><?= Html::encode($category) ?></span>
+                            </label>
                         <?php endforeach; ?>
                     </div>
-                </div>
-            </div>
-            
-            <!-- Products Grid -->
-            <div class="col-lg-9">
-                <div class="products-grid-section">
-                    <div class="products-header">
-                        <h2><?= !empty($selectedCategory) ? Html::encode($selectedCategory) : 'All Products' ?></h2>
-                        <div class="products-count">
-                            <i class="fas fa-box me-1"></i><?= count($displayProducts) ?> Product<?= count($displayProducts) !== 1 ? 's' : '' ?>
-                        </div>
+                </aside>
+
+                <!-- Right Product Cards Grid -->
+                <div>
+                    <div class="nova-products-topbar" data-aos="fade-up">
+                        <h2><?= !empty($selectedCategory) ? Html::encode($selectedCategory) : 'All Architectural Systems' ?></h2>
+                        <span class="nova-chip">
+                            <i class="fas fa-cubes"></i>
+                            <?= count($displayProducts) ?: count($fallbackCategories) ?> System<?= (count($displayProducts) ?: count($fallbackCategories)) !== 1 ? 's' : '' ?>
+                        </span>
                     </div>
-                    
-                    <div class="product-grid">
+
+                    <div class="nova-products-grid">
                         <?php if (!empty($displayProducts)): ?>
                             <?php foreach ($displayProducts as $index => $product): ?>
-                                <div class="product-card animate__animated animate__fadeInUp" style="animation-delay: <?= ($index % 3) * 0.1 ?>s;">
-                                    <div class="product-image-wrapper">
+                                <article class="nova-product-card" data-aos="fade-up" data-aos-delay="<?= ($index % 3) * 70 ?>">
+                                    <div class="nova-product-media">
                                         <?php if ($product->cover_image): ?>
-                                            <?= Html::img(Yii::$app->request->baseUrl . $product->cover_image, ['alt' => $product->name]) ?>
+                                            <?= Html::img($root . $product->cover_image, ['alt' => $product->name]) ?>
                                         <?php elseif (isset($categoryImages[$product->category])): ?>
                                             <?= Html::img($categoryImages[$product->category], ['alt' => $product->name]) ?>
                                         <?php else: ?>
-                                            <div class="d-flex align-items-center justify-content-center h-100 bg-secondary">
-                                                <i class="fas fa-image fa-3x text-white"></i>
-                                            </div>
+                                            <?= Html::img($root . '/assets/slide/homepage-slide-01.webp', ['alt' => $product->name]) ?>
                                         <?php endif; ?>
-                                        <div class="product-badge">Featured</div>
                                     </div>
-                                    <div class="product-card-body">
+                                    <div class="nova-product-body">
                                         <?php if ($product->category): ?>
-                                            <div class="product-category"><?= Html::encode($product->category) ?></div>
+                                            <div class="nova-product-cat"><?= Html::encode($product->category) ?></div>
                                         <?php endif; ?>
-                                        <h5 class="product-name"><?= Html::encode($product->name) ?></h5>
-                                        <?php if ($product->short_description): ?>
-                                            <div class="product-rating">
-                                                <i class="fas fa-star"></i>
-                                                <i class="fas fa-star"></i>
-                                                <i class="fas fa-star"></i>
-                                                <i class="fas fa-star"></i>
-                                                <i class="fas fa-star"></i>
-                                                <span>(4.9)</span>
-                                            </div>
-                                        <?php endif; ?>
-                                        <div class="product-footer">
-                                            <div class="product-price">
-                                                Premium
-                                            </div>
-                                            <a href="<?= Url::to(['category', 'category' => $product->slug]) ?>" class="btn btn-know-more">
-                                                <span><i class="fas fa-arrow-right me-2"></i>Know More</span>
+                                        <h3><?= Html::encode($product->name) ?></h3>
+                                        <div class="nova-product-footer">
+                                            <a href="<?= Url::to(['category', 'category' => $product->slug]) ?>" class="nova-pill-btn">
+                                                Know More <i class="fas fa-arrow-right"></i>
                                             </a>
                                         </div>
                                     </div>
-                                </div>
+                                </article>
                             <?php endforeach; ?>
                         <?php elseif (!empty($fallbackCategories)): ?>
                             <?php $fallbackIndex = 0; ?>
                             <?php foreach ($fallbackCategories as $category => $details): ?>
-                                <div class="product-card animate__animated animate__fadeInUp" style="animation-delay: <?= ($fallbackIndex % 3) * 0.1 ?>s;">
-                                    <div class="product-image-wrapper">
-                                        <?php if (isset($categoryImages[$category])): ?>
-                                            <?= Html::img($categoryImages[$category], ['alt' => $category]) ?>
-                                        <?php else: ?>
-                                            <div class="d-flex align-items-center justify-content-center h-100 bg-secondary">
-                                                <i class="fas fa-image fa-3x text-white"></i>
-                                            </div>
-                                        <?php endif; ?>
-                                        <div class="product-badge">Featured</div>
+                                <article class="nova-product-card" data-aos="fade-up" data-aos-delay="<?= ($fallbackIndex % 3) * 70 ?>">
+                                    <div class="nova-product-media">
+                                        <?= Html::img($categoryImages[$category] ?? ($root . '/assets/slide/homepage-slide-01.webp'), ['alt' => $category]) ?>
                                     </div>
-                                    <div class="product-card-body">
-                                        <div class="product-category">Product Category</div>
-                                        <h5 class="product-name"><?= Html::encode($category) ?></h5>
-                                        <div class="product-rating">
-                                            <i class="fas fa-star"></i>
-                                            <i class="fas fa-star"></i>
-                                            <i class="fas fa-star"></i>
-                                            <i class="fas fa-star"></i>
-                                            <i class="fas fa-star"></i>
-                                            <span>(4.9)</span>
-                                        </div>
-                                        <div class="product-footer">
-                                            <div class="product-price">
-                                                Premium
-                                            </div>
-                                            <a href="<?= Url::to(['category', 'category' => $details['slug']]) ?>" class="btn btn-know-more">
-                                                <span><i class="fas fa-arrow-right me-2"></i>Know More</span>
+                                    <div class="nova-product-body">
+                                        <div class="nova-product-cat">Product Category</div>
+                                        <h3><?= Html::encode($category) ?></h3>
+                                        <div class="nova-product-footer">
+                                            <a href="<?= Url::to(['category', 'category' => $details['slug']]) ?>" class="nova-pill-btn">
+                                                Know More <i class="fas fa-arrow-right"></i>
                                             </a>
                                         </div>
                                     </div>
-                                </div>
+                                </article>
                                 <?php $fallbackIndex++; ?>
                             <?php endforeach; ?>
                         <?php else: ?>
-                            <div class="col-12 text-center py-5">
-                                <p class="text-muted">No products available at the moment.</p>
+                            <div class="nova-soft-surface text-center">
+                                <p class="text-muted mb-0">No products available at the moment.</p>
                             </div>
                         <?php endif; ?>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-</div>
+    </section>
+
+    <!-- 3. CTA BANNER -->
+    <section class="nova-section nova-cta-section">
+        <div class="nova-container">
+            <div class="nova-cta-banner" data-aos="fade-up">
+                <?= Html::img($root . '/assets/slide/homepage-slide-05.webp', [
+                    'alt' => 'Custom Facade Systems',
+                    'class' => 'nova-cta-bg nova-ken-burns-alt'
+                ]) ?>
+                <div class="nova-cta-gradient"></div>
+                <div class="nova-cta-content">
+                    <h2>Need Custom<br>Specifications?</h2>
+                    <p>Our engineers can customize thermal profiles, glass specs, and cladding finishes to meet your exact project standards.</p>
+                    <a href="<?= Url::to(['/contactus/index']) ?>" class="nova-cta-btn">
+                        Talk To An Engineer <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
 
 <?php
 $this->registerJs(<<<JS
-function filterProducts() {
-    const radio = document.querySelector('input[name="category"]:checked');
-    const selectedCategory = radio ? radio.value : '';
-    
-    const url = new URL(window.location);
+if (typeof AOS !== 'undefined') {
+    AOS.init({ duration: 750, easing: 'ease-out-cubic', once: true, offset: 50 });
+}
+
+window.filterProducts = function() {
+    var radio = document.querySelector('input[name="category"]:checked');
+    var selectedCategory = radio ? radio.value : '';
+    var url = new URL(window.location.href);
     if (selectedCategory) {
         url.searchParams.set('category', selectedCategory);
     } else {
         url.searchParams.delete('category');
     }
     window.location.href = url.toString();
-}
+};
 JS
 );
 ?>

@@ -1,20 +1,20 @@
 /* Footer Styles - Modern Design Matching Reference */
 
 :root {
-    --footer-bg: #1a2332;
-    --footer-dark: #0f172a;
-    --footer-text: rgba(255, 255, 255, 0.9);
-    --footer-text-light: rgba(255, 255, 255, 0.7);
-    --primary-color: #2A6C96;
-    --accent-color: #4a9bd8;
+    --footer-bg: #0E4DA4;
+    --footer-dark: #0A3878;
+    --footer-text: rgba(255, 255, 255, 0.95);
+    --footer-text-light: rgba(255, 255, 255, 0.78);
+    --primary-color: #0E4DA4;
+    --accent-color: #93C5FD;
 }
 
 /* Footer Wrapper */
 .modern-footer {
     background: var(--footer-bg);
     color: var(--footer-text);
-    font-family: 'Open Sans', sans-serif;
-    margin-top: 80px;
+    font-family: 'Inter', 'Open Sans', sans-serif;
+    margin-top: 0;
     position: relative;
 }
 
@@ -42,9 +42,9 @@
 }
 
 .contact-icon {
-    width: 50px;
-    height: 50px;
-    background: rgba(42, 108, 150, 0.2);
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.14);
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -53,8 +53,8 @@
 }
 
 .contact-icon i {
-    font-size: 20px;
-    color: var(--accent-color);
+    font-size: 18px;
+    color: #ffffff;
 }
 
 .contact-text {
@@ -172,22 +172,22 @@
 }
 
 .newsletter-submit {
-    background: var(--primary-color);
+    background: #ffffff;
     border: none;
-    color: white;
-    width: 45px;
-    height: 45px;
-    border-radius: 6px;
+    color: #0E4DA4;
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.25s ease;
     flex-shrink: 0;
 }
 
 .newsletter-submit:hover {
-    background: var(--accent-color);
+    background: #F4F7FB;
     transform: translateX(2px);
 }
 

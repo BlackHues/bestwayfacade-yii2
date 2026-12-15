@@ -1,6 +1,7 @@
 <?php
 
 /** @var yii\web\View $this */
+/** @var app\models\Career[] $careers */
 
 use yii\helpers\Url;
 use yii\helpers\Html;
@@ -8,7 +9,6 @@ use yii\helpers\Html;
 $this->title = 'Careers - Join Our Team | Bestway Facade Co.';
 
 $root = Yii::$app->request->baseUrl;
-$primaryColor = "#2A6C96";
 $email = "hr@bestwayfc.com";
 $siteUrl = 'https://www.bestwayfc.com';
 $pageUrl = $siteUrl . '/careers';
@@ -36,290 +36,112 @@ $this->registerMetaTag(['name' => 'twitter:image', 'content' => $pageImage]);
 // Canonical
 $this->registerLinkTag(['rel' => 'canonical', 'href' => $pageUrl]);
 
-$this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css');
-$this->registerCssFile('https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css');
-$this->registerCssFile('https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css');
+$this->registerCssFile('https://unpkg.com/aos@2.3.4/dist/aos.css');
+$this->registerJsFile('https://unpkg.com/aos@2.3.4/dist/aos.js', ['depends' => [yii\web\JqueryAsset::class]]);
 
-$this->registerCss(<<<CSS
-body {
-    font-family: 'Open Sans', sans-serif;
-    background: #f4f4f4;
-    margin: 0;
-    padding: 0;
+$this->registerJs(<<<JS
+if (typeof AOS !== 'undefined') {
+    AOS.init({ duration: 750, easing: 'ease-out-cubic', once: true, offset: 50 });
 }
-
-.hero-banner {
-    background: linear-gradient(rgba(0,0,0,0.5), rgba(42, 108, 150, 0.5)), 
-                url('{$root}/assets/banners/human-resources-hr-management-recruitment-employment-headhunting-concept (1).jpg') center/cover no-repeat;
-    color: #fff;
-    text-align: center;
-    padding: 120px 20px 80px;
-    margin-top: 110px;
-    position: relative;
-    z-index: 1;
-    min-height: 60vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-}
-
-.hero-banner h1 {
-    font-size: 48px;
-    font-weight: 700;
-    margin-bottom: 10px;
-    color: #fff;
-}
-
-.hero-banner p {
-    font-size: 18px;
-    opacity: 0.9;
-    color: #fff;
-}
-
-.hero-banner strong {
-    color: #fff;
-}
-
-.careers-container {
-    padding: 60px 20px;
-    max-width: 1200px;
-    margin: 0 auto;
-}
-
-.careers-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-    gap: 30px;
-    margin-bottom: 40px;
-}
-
-.career-card {
-    background: white;
-    border-radius: 16px;
-    padding: 30px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-    transition: all 0.3s ease;
-    display: flex;
-    flex-direction: column;
-    border-top: 4px solid {$primaryColor};
-}
-
-.career-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
-}
-
-.career-icon {
-    font-size: 2.5rem;
-    color: {$primaryColor};
-    margin-bottom: 15px;
-}
-
-.career-title {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: #333;
-    margin-bottom: 15px;
-}
-
-.career-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-bottom: 15px;
-    font-size: 0.95rem;
-    color: #666;
-}
-
-.career-meta-item {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-}
-
-.career-meta-item i {
-    color: {$primaryColor};
-}
-
-.career-description {
-    color: #555;
-    line-height: 1.6;
-    margin-bottom: 20px;
-    flex-grow: 1;
-}
-
-.apply-button {
-    background: transparent;
-    border: 2px solid {$primaryColor};
-    color: {$primaryColor};
-    padding: 12px 30px;
-    border-radius: 8px;
-    font-weight: 600;
-    font-size: 1rem;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    transition: all 0.3s ease;
-    width: 100%;
-    margin-top: auto;
-    position: relative;
-    overflow: hidden;
-}
-
-.apply-button::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(135deg, {$primaryColor}, #4a9bd8);
-    transition: left 0.3s ease;
-    z-index: 0;
-}
-
-.apply-button span {
-    position: relative;
-    z-index: 1;
-}
-
-.apply-button:hover {
-    color: white;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(42, 108, 150, 0.3);
-}
-
-.apply-button:hover::before {
-    left: 0;
-}
-
-.empty-state {
-    text-align: center;
-    padding: 60px 20px;
-    background: white;
-    border-radius: 16px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-}
-
-.empty-state i {
-    font-size: 4rem;
-    color: #ddd;
-    margin-bottom: 20px;
-}
-
-.empty-state h3 {
-    color: #666;
-    margin-bottom: 10px;
-}
-
-.email-footer {
-    text-align: center;
-    padding: 40px 20px;
-    background: white;
-    border-radius: 16px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-    margin-top: 40px;
-}
-
-.email-footer p {
-    font-size: 1.1rem;
-    color: #666;
-    margin-bottom: 10px;
-}
-
-.email-footer a {
-    color: {$primaryColor};
-    font-weight: 600;
-    font-size: 1.2rem;
-    text-decoration: none;
-    transition: all 0.3s ease;
-}
-
-.email-footer a:hover {
-    color: #244d6e;
-    text-decoration: underline;
-}
-
-@media (max-width: 768px) {
-    .hero-banner h1 {
-        font-size: 32px;
-    }
-    
-    .hero-banner p {
-        font-size: 16px;
-    }
-    
-    .careers-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-    
-    .career-card {
-        padding: 20px;
-    }
-}
-CSS
+JS
 );
 ?>
 
-<!-- Hero Banner -->
-<section class="hero-banner">
-    <h1 class="animate__animated animate__fadeInDown">Join Our Team</h1>
-    <p class="animate__animated animate__fadeInUp animate__delay-1s">Build Your Career with Bestway Facade Co. L.L.C</p>
-</section>
-
-<div class="careers-container">
-    <?php if (empty($careers)): ?>
-        <div class="empty-state">
-            <i class="fas fa-briefcase"></i>
-            <h3>No Open Positions</h3>
-            <p>We're always looking for talented individuals. Please check back later or send us your resume.</p>
-        </div>
-    <?php else: ?>
-        <div class="careers-grid">
-            <?php foreach ($careers as $index => $career): ?>
-                <div class="career-card animate__animated animate__fadeInUp" style="animation-delay: <?= ($index % 3) * 0.1 ?>s;">
-                    <div class="career-icon">
-                        <i class="<?= Html::encode($career->icon ?: 'fas fa-briefcase') ?>"></i>
-                    </div>
-                    <h3 class="career-title"><?= Html::encode($career->title) ?></h3>
-                    
-                    <div class="career-meta">
-                        <?php if ($career->location): ?>
-                            <div class="career-meta-item">
-                                <i class="fas fa-map-marker-alt"></i>
-                                <span><?= Html::encode($career->location) ?></span>
-                            </div>
-                        <?php endif; ?>
-                        <?php if ($career->experience_required): ?>
-                            <div class="career-meta-item">
-                                <i class="fas fa-user-tie"></i>
-                                <span><?= Html::encode($career->experience_required) ?></span>
-                            </div>
-                        <?php endif; ?>
-                    </div>
-                    
-                    <?php if ($career->description): ?>
-                        <div class="career-description">
-                            <?= nl2br(Html::encode($career->description)) ?>
-                        </div>
-                    <?php endif; ?>
-                    
-                    <a href="mailto:<?= Html::encode($email) ?>?subject=Application for <?= urlencode($career->title) ?>&body=Dear Hiring Manager,%0D%0A%0D%0AI am interested in applying for the position of <?= urlencode($career->title) ?> at Bestway Facade Co. L.L.C.%0D%0A%0D%0APlease find my resume attached.%0D%0A%0D%0AThank you for your consideration.%0D%0A%0D%0ABest regards," class="apply-button">
-                        <span><i class="fas fa-paper-plane"></i> Apply Now</span>
+<main class="nova-page">
+    <!-- 1. ARCHITECTURAL MIST HERO -->
+    <section class="nova-page-hero">
+        <?= Html::img($root . '/assets/slide/homepage-slide-05.webp', [
+            'alt' => 'Careers at Bestway Facade Co. LLC',
+            'class' => 'nova-page-hero-bg nova-ken-burns'
+        ]) ?>
+        <div class="nova-page-hero-mist"></div>
+        <div class="nova-container">
+            <div class="nova-page-hero-content">
+                <h1 class="nova-page-title">Join Our <span>Team</span></h1>
+                <p class="nova-page-lead">
+                    Build your career with Bestway Facade Co. L.L.C — shaping iconic architectural envelopes across the UAE alongside industry specialists.
+                </p>
+                <div class="nova-hero-cta-row">
+                    <a href="#open-positions" class="nova-pill-btn">
+                        Open Positions <i class="fas fa-arrow-down"></i>
+                    </a>
+                    <a href="mailto:<?= Html::encode($email) ?>" class="nova-pill-btn-outline">
+                        Send Your CV
                     </a>
                 </div>
-            <?php endforeach; ?>
+            </div>
         </div>
-    <?php endif; ?>
-    
-    <div class="email-footer">
-        <p><strong>General Inquiries</strong></p>
-        <a href="mailto:<?= Html::encode($email) ?>">
-            <i class="fas fa-envelope"></i> <?= Html::encode($email) ?>
-        </a>
-    </div>
-</div>
+    </section>
+
+    <!-- 2. OPEN POSITIONS -->
+    <section class="nova-section" id="open-positions">
+        <div class="nova-container">
+            <div class="nova-section-header text-center" data-aos="fade-up">
+                <h2 class="nova-heading">Explore <span>Opportunities</span></h2>
+                <p class="nova-lead mx-auto">We welcome engineers, draftsmen, project supervisors, and skilled fabricators passionate about precision.</p>
+            </div>
+
+            <?php if (empty($careers)): ?>
+                <div class="nova-soft-surface text-center" data-aos="fade-up">
+                    <div class="nova-career-icon mx-auto"><i class="fas fa-briefcase"></i></div>
+                    <h3 class="mb-2" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;">No Open Positions Right Now</h3>
+                    <p class="text-muted mb-0">We're always interested in hearing from talented professionals. Send your resume to <?= Html::encode($email) ?>.</p>
+                </div>
+            <?php else: ?>
+                <div class="nova-careers-grid">
+                    <?php foreach ($careers as $index => $career): ?>
+                        <article class="nova-career-card" data-aos="fade-up" data-aos-delay="<?= ($index % 3) * 80 ?>">
+                            <div class="nova-career-icon">
+                                <i class="<?= Html::encode($career->icon ?: 'fas fa-briefcase') ?>"></i>
+                            </div>
+                            <h3><?= Html::encode($career->title) ?></h3>
+
+                            <div class="nova-meta-chips">
+                                <?php if ($career->location): ?>
+                                    <span class="nova-chip">
+                                        <i class="fas fa-map-marker-alt"></i> <?= Html::encode($career->location) ?>
+                                    </span>
+                                <?php endif; ?>
+                                <?php if ($career->experience_required): ?>
+                                    <span class="nova-chip">
+                                        <i class="fas fa-user-tie"></i> <?= Html::encode($career->experience_required) ?>
+                                    </span>
+                                <?php endif; ?>
+                            </div>
+
+                            <?php if ($career->description): ?>
+                                <div class="nova-career-desc">
+                                    <?= nl2br(Html::encode($career->description)) ?>
+                                </div>
+                            <?php endif; ?>
+
+                            <a href="mailto:<?= Html::encode($email) ?>?subject=Application for <?= urlencode($career->title) ?>&body=Dear Hiring Manager,%0D%0A%0D%0AI am interested in applying for the position of <?= urlencode($career->title) ?> at Bestway Facade Co. L.L.C.%0D%0A%0D%0APlease find my resume attached.%0D%0A%0D%0AThank you for your consideration.%0D%0A%0D%0ABest regards," class="nova-pill-btn w-100">
+                                Apply Now <i class="fas fa-paper-plane"></i>
+                            </a>
+                        </article>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
+        </div>
+    </section>
+
+    <!-- 3. GENERAL HR INQUIRIES CTA BANNER -->
+    <section class="nova-section nova-cta-section">
+        <div class="nova-container">
+            <div class="nova-cta-banner" data-aos="fade-up">
+                <?= Html::img($root . '/assets/slide/homepage-slide-02.webp', [
+                    'alt' => 'General Career Inquiries',
+                    'class' => 'nova-cta-bg nova-ken-burns-alt'
+                ]) ?>
+                <div class="nova-cta-gradient"></div>
+                <div class="nova-cta-content">
+                    <h2>Don't See Your<br>Exact Role?</h2>
+                    <p>Send your portfolio or CV directly to our HR team and we'll reach out as soon as a matching opportunity opens.</p>
+                    <a href="mailto:<?= Html::encode($email) ?>" class="nova-cta-btn">
+                        <i class="fas fa-envelope"></i> <?= Html::encode($email) ?>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
