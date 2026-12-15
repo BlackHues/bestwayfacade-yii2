@@ -112,7 +112,8 @@ class ContactForm extends Model
             ['email', 'match', 'pattern' => '/^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,10}$/', 'message' => 'Please enter a valid email address.'],
             ['email', 'validateEmailDomain'],
 
-            // Strict UAE Phone validation (mobile 050/052/054/055/056/058 or landline 02/03/04/06/07/09)
+            // Phone validation (required, numeric with optional +/spaces/dashes, 7-15 digits)
+            ['phone', 'match', 'pattern' => '/^\+?[0-9\s\-()]{7,20}$/', 'message' => 'Please enter a valid phone number using digits only.'],
             ['phone', 'validateRealPhone'],
 
             // Strict whitelist for dropdowns (bots cannot inject arbitrary text)
@@ -171,41 +172,10 @@ class ContactForm extends Model
 
     public function validateRealPhone($attribute)
     {
-        // Strip spaces, dashes, parentheses
-        $clean = preg_replace('/[\s\-().]+/', '', (string)$this->$attribute);
-
-        // Normalize leading 00971 -> +971, 971 -> +971, 0X -> +971X
-        if (strpos($clean, '00971') === 0) {
-            $normalized = '+971' . substr($clean, 5);
-        } elseif (strpos($clean, '+971') === 0) {
-            $normalized = $clean;
-        } elseif (strpos($clean, '971') === 0 && strlen($clean) >= 11) {
-            $normalized = '+' . $clean;
-        } elseif (strpos($clean, '0') === 0) {
-            $normalized = '+971' . substr($clean, 1);
-        } else {
-            $this->addError($attribute, 'Please enter a valid UAE phone number (e.g. +971 50 123 4567 or 050 123 4567).');
-            return;
+        $digits = preg_replace('/\D+/', '', (string)$this->$attribute);
+        if (strlen($digits) < 7 || strlen($digits) > 15 || preg_match('/^(\d)\1{6,}$/', $digits)) {
+            $this->addError($attribute, 'Please enter a valid phone number (7–15 digits).');
         }
-
-        // Valid UAE mobile (+971 50/52/54/55/56/58 + 7 digits) or UAE landline (+971 2/3/4/6/7/9 + 7 digits)
-        $isUaeMobile = preg_match('/^\+971(50|52|54|55|56|58)\d{7}$/', $normalized);
-        $isUaeLandline = preg_match('/^\+971[234679]\d{7}$/', $normalized);
-
-        if (!$isUaeMobile && !$isUaeLandline) {
-            $this->addError($attribute, 'Please enter a valid UAE mobile (050/052/054/055/056/058) or landline (+971 4/6/2...) number.');
-            return;
-        }
-
-        // Block fake repeated or sequential subscriber digits (e.g. 050 0000000, 050 1234567)
-        $subscriber = substr($normalized, -7);
-        if (preg_match('/^(\d)\1{6}$/', $subscriber) || $subscriber === '1234567' || $subscriber === '7654321') {
-            $this->addError($attribute, 'Please enter your real UAE contact number.');
-            return;
-        }
-
-        // Store nicely formatted UAE number
-        $this->$attribute = $normalized;
     }
 
     public function validateEmailDomain($attribute)

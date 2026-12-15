@@ -163,11 +163,10 @@ $humanQuestion = $humanQuestion ?? ContactForm::generateHumanChallenge();
                         ])->label(false) ?>
 
                         <?= $form->field($model, 'phone')->textInput([
-                            'placeholder' => 'UAE Phone (+971 50 123 4567) *',
+                            'placeholder' => 'Phone / WhatsApp Number *',
                             'class' => 'form-control',
                             'type' => 'tel',
                             'required' => true,
-                            'title' => 'Enter a valid UAE mobile (e.g. +971 50 123 4567 or 050 123 4567) or UAE landline',
                         ])->label(false) ?>
                     </div>
 
